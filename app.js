@@ -168,7 +168,15 @@ const I18N = {
     mobTabLive: "Live",
     mobTabDb: "Catalog",
     mobTabGuide: "Guide",
-    pasteBtn: "Paste"
+    pasteBtn: "Paste",
+    dbStatusAll: "All Editions",
+    dbStatusRetail: "✅ Retail Only",
+    dbStatusBlocked: "⛔ Blocked Rentals",
+    dbStatusBranded: "⚠️ ISP / Int.",
+    badgeRetailShort: "Retail (Free)",
+    badgeRentalShort: "Rental (Blocked)",
+    badgeBrandedShort: "Branded (ISP)",
+    hwSpecsTitle: "Hardware Specs & Power Supply"
   },
 
   de: {
@@ -335,7 +343,15 @@ const I18N = {
     pasteBtn: "Einfügen",
     safetyScoreLabel: "Kauf-Sicherheitswert",
     eolWarningTitle: "Support-Ende (End-of-Life): Keine neuen Sicherheitsupdates",
-    eolWarningDesc: "Dieses ältere Modell erhält keine regulären FRITZ!OS-Funktions- oder Sicherheitsupdates mehr von AVM. Für Hauptanschlüsse wird ein moderneres Modell empfohlen."
+    eolWarningDesc: "Dieses ältere Modell erhält keine regulären FRITZ!OS-Funktions- oder Sicherheitsupdates mehr von AVM. Für Hauptanschlüsse wird ein moderneres Modell empfohlen.",
+    dbStatusAll: "Alle Editionen",
+    dbStatusRetail: "✅ Nur Retail",
+    dbStatusBlocked: "⛔ Gesperrte Leihboxen",
+    dbStatusBranded: "⚠️ Provider / Int.",
+    badgeRetailShort: "Retail (Frei)",
+    badgeRentalShort: "Leihgerät (Gesperrt)",
+    badgeBrandedShort: "Branded (Provider)",
+    hwSpecsTitle: "Hardware-Daten & Netzteil"
   },
 
   ar: {
@@ -491,7 +507,15 @@ const I18N = {
     pasteBtn: "لصق",
     safetyScoreLabel: "مؤشر أمان الشراء",
     eolWarningTitle: "انتهى الدعم (End-of-Life): لا توجد تحديثات أمان جديدة",
-    eolWarningDesc: "هذا الموديل القديم لم يعد يتلقى تحديثات FRITZ!OS الأمنية من AVM. يُنصح بموديل أحدث للاتصال الرئيسي."
+    eolWarningDesc: "هذا الموديل القديم لم يعد يتلقى تحديثات FRITZ!OS الأمنية من AVM. يُنصح بموديل أحدث للاتصال الرئيسي.",
+    dbStatusAll: "جميع الإصدارات",
+    dbStatusRetail: "✅ الحرة فقط (Retail)",
+    dbStatusBlocked: "⛔ أجهزة إيجار محظورة",
+    dbStatusBranded: "⚠️ مزود خدمة / دولي",
+    badgeRetailShort: "تجاري (حر)",
+    badgeRentalShort: "إيجار (محظور)",
+    badgeBrandedShort: "مقيد (مزود)",
+    hwSpecsTitle: "مواصفات العتاد ومحول الكهرباء"
   }
 };
 
@@ -990,7 +1014,7 @@ function initUI() {
   // Render Database Explorer Table
   renderDatabaseTable();
 
-  // Search filter for Database Explorer
+  // Search & status filters for Database Explorer
   const dbSearch = document.getElementById("dbSearchInput");
   const dbCategoryFilter = document.getElementById("dbCategoryFilter");
   if (dbSearch) {
@@ -999,6 +1023,25 @@ function initUI() {
   if (dbCategoryFilter) {
     dbCategoryFilter.addEventListener("change", () => renderDatabaseTable());
   }
+  document.querySelectorAll(".db-status-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      currentDbStatusFilter = pill.getAttribute("data-status-filter") || "all";
+      document.querySelectorAll(".db-status-pill").forEach(p => {
+        const isActive = p === pill;
+        if (isActive) {
+          p.classList.add("bg-indigo-600", "text-white");
+          p.classList.remove("bg-emerald-50", "dark:bg-emerald-950/40", "text-emerald-700", "dark:text-emerald-300", "bg-red-50", "dark:bg-red-950/40", "text-red-700", "dark:text-red-300", "bg-amber-50", "dark:bg-amber-950/40", "text-amber-700", "dark:text-amber-300");
+        } else {
+          p.classList.remove("bg-indigo-600", "text-white");
+          const f = p.getAttribute("data-status-filter");
+          if (f === "retail") p.classList.add("bg-emerald-50", "dark:bg-emerald-950/40", "text-emerald-700", "dark:text-emerald-300");
+          else if (f === "danger") p.classList.add("bg-red-50", "dark:bg-red-950/40", "text-red-700", "dark:text-red-300");
+          else if (f === "warning") p.classList.add("bg-amber-50", "dark:bg-amber-950/40", "text-amber-700", "dark:text-amber-300");
+        }
+      });
+      renderDatabaseTable();
+    });
+  });
 
   // Auto-run check if ?q=... is in URL
   if (typeof window !== 'undefined') {
@@ -1243,6 +1286,7 @@ function renderResults(res, container) {
         <div class="p-6 space-y-4">
           ${alertBox}
           ${eolBox}
+          ${buildSpecsStrip(model)}
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
@@ -1747,19 +1791,36 @@ function inspectFromCatalog(artNo) {
   performCheck(artNo);
 }
 
-// Render Database Explorer Table (Desktop Table + Mobile Cards)
+let currentDbStatusFilter = "all";
+
+// Build Hardware Specs Pill Strip
+function buildSpecsStrip(modelName) {
+  const specs = (typeof MODEL_SPECS !== 'undefined' && MODEL_SPECS[modelName]) ? MODEL_SPECS[modelName] : null;
+  if (!specs) return "";
+  return `
+    <div class="flex flex-wrap gap-1.5 text-[11px] font-medium">
+      <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">📡 ${escapeHtml(specs.conn)}</span>
+      <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">📶 ${escapeHtml(specs.wifi)}</span>
+      <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">🔌 ${escapeHtml(specs.ports)}</span>
+      <span class="px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">⚡ PSU: ${escapeHtml(specs.psu)}</span>
+    </div>
+  `;
+}
+
+// Render Grouped Model Comparison Cards in Catalog
 function renderDatabaseTable() {
-  const tbody = document.getElementById("dbTableBody");
-  const mobileContainer = document.getElementById("dbMobileCards");
+  const grid = document.getElementById("dbCatalogGrid");
+  const countEl = document.getElementById("dbCount");
   const searchInput = document.getElementById("dbSearchInput");
   const filterCategory = document.getElementById("dbCategoryFilter");
-  if (!tbody && !mobileContainer) return;
+  if (!grid) return;
 
   const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
   const cat = filterCategory ? filterCategory.value : "all";
 
-  let rowsHtml = "";
   let cardsHtml = "";
+  let modelCount = 0;
+  let artCount = 0;
 
   FRITZBOX_DATABASE.forEach(item => {
     if (cat !== "all") {
@@ -1772,76 +1833,93 @@ function renderDatabaseTable() {
       if (cat === "mobile" && !cLower.includes("mobile") && !cLower.includes("lte")) return;
     }
 
-    if (query) {
-      const matchModel = item.model.toLowerCase().includes(query);
-      const matchArt = item.articleNumbers.some(a => a.artNo.replace(/\s/g, "").includes(query.replace(/\s/g, "")));
-      if (!matchModel && !matchArt) return;
-    }
+    const matchingArticles = item.articleNumbers.filter(art => {
+      // Status filter
+      if (currentDbStatusFilter === "retail" && art.status !== "retail") return false;
+      if (currentDbStatusFilter === "danger" && art.risk !== "danger") return false;
+      if (currentDbStatusFilter === "warning" && (art.status === "retail" || art.risk === "danger")) return false;
 
-    item.articleNumbers.forEach((art) => {
+      // Text search filter (matches model name, article number, or provider)
+      if (query) {
+        const qCompact = query.replace(/\s/g, "");
+        const matchModel = item.model.toLowerCase().includes(query);
+        const matchArt = art.artNo.replace(/\s/g, "").includes(qCompact);
+        const matchProv = (art.provider || "").toLowerCase().includes(query);
+        return matchModel || matchArt || matchProv;
+      }
+      return true;
+    });
+
+    if (matchingArticles.length === 0) return;
+
+    modelCount++;
+    artCount += matchingArticles.length;
+
+    const specsHtml = buildSpecsStrip(item.model);
+    const eolBadge = item.eol
+      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 whitespace-nowrap">⏳ EOL</span>`
+      : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100/70 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 whitespace-nowrap">● FRITZ!OS</span>`;
+
+    let variantsHtml = "";
+    matchingArticles.forEach(art => {
       const isRetail = art.status === "retail";
       const badge = isRetail
-        ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Retail (Free)</span>`
+        ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 whitespace-nowrap shrink-0">✅ ${escapeHtml(t("badgeRetailShort"))}</span>`
         : (art.risk === "danger"
-          ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">Rental (Blocked)</span>`
-          : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Branded (ISP)</span>`);
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300 whitespace-nowrap shrink-0">⛔ ${escapeHtml(t("badgeRentalShort"))}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 whitespace-nowrap shrink-0">⚠️ ${escapeHtml(t("badgeBrandedShort"))}</span>`);
 
       const artDetails = currentLang === 'de' ? (art.details_de || art.details) : art.details;
+      const rowBorder = isRetail
+        ? "border-emerald-200/80 dark:border-emerald-900/60 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30"
+        : (art.risk === "danger"
+          ? "border-red-200/80 dark:border-red-900/60 hover:bg-red-50/50 dark:hover:bg-red-950/25"
+          : "border-amber-200/80 dark:border-amber-900/60 hover:bg-amber-50/50 dark:hover:bg-amber-950/25");
 
-      rowsHtml += `
-        <tr onclick="inspectFromCatalog('${escapeHtml(art.artNo)}')" class="border-b border-slate-100 dark:border-slate-800 hover:bg-indigo-50/50 dark:hover:bg-slate-800/70 transition cursor-pointer" title="${escapeHtml(t("dbClickHint"))}">
-          <td class="p-3 font-semibold text-slate-900 dark:text-white">
-            ${escapeHtml(item.model)}
-            <span class="block text-xs font-normal text-slate-400">${escapeHtml(item.category)}</span>
-          </td>
-          <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
-            ${escapeHtml(art.artNo)}
-          </td>
-          <td class="p-3">
-            ${badge}
-          </td>
-          <td class="p-3 text-xs text-slate-600 dark:text-slate-400">
-            <strong>${escapeHtml(art.provider)}</strong>: ${escapeHtml(artDetails)}
-          </td>
-        </tr>
-      `;
-
-      cardsHtml += `
-        <div onclick="inspectFromCatalog('${escapeHtml(art.artNo)}')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm active:scale-[0.99] transition cursor-pointer space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h4 class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.model)}</h4>
-              <span class="text-[11px] text-slate-400">${escapeHtml(item.category)}</span>
+      variantsHtml += `
+        <button type="button" onclick="inspectFromCatalog('${escapeHtml(art.artNo)}')" class="w-full text-left rtl:text-right p-3 rounded-xl border ${rowBorder} bg-slate-50/60 dark:bg-slate-950/50 transition cursor-pointer group flex flex-col gap-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-extrabold text-sm text-indigo-600 dark:text-indigo-400 group-hover:underline">${escapeHtml(art.artNo)}</span>
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(art.provider)}</span>
             </div>
-            <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">${escapeHtml(art.artNo)}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-1">
             ${badge}
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${escapeHtml(art.provider)}</span>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">${escapeHtml(artDetails)}</p>
-        </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(artDetails)}</p>
+        </button>
       `;
     });
+
+    cardsHtml += `
+      <article class="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">${escapeHtml(item.model)}</h3>
+            <span class="text-xs text-slate-400 font-medium">${escapeHtml(item.category)}</span>
+          </div>
+          ${eolBadge}
+        </div>
+        ${specsHtml}
+        <div class="space-y-2 pt-1">
+          ${variantsHtml}
+        </div>
+      </article>
+    `;
   });
 
-  if (!rowsHtml) {
-    rowsHtml = `
-      <tr>
-        <td colspan="4" class="p-6 text-center text-sm text-slate-400">
-          ${escapeHtml(t("dbNoMatches"))}
-        </td>
-      </tr>
-    `;
+  if (countEl) {
+    countEl.textContent = `${modelCount} models • ${artCount} Art.-Nr.`;
+  }
+
+  if (!cardsHtml) {
     cardsHtml = `
-      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
+      <div class="lg:col-span-2 p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
         ${escapeHtml(t("dbNoMatches"))}
       </div>
     `;
   }
 
-  if (tbody) tbody.innerHTML = rowsHtml;
-  if (mobileContainer) mobileContainer.innerHTML = cardsHtml;
+  grid.innerHTML = cardsHtml;
 }
 
 // Utility: escape HTML

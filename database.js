@@ -1500,13 +1500,67 @@ const DAY_NAMES = [
 ];
 
 
+/**
+ * Real-World Hardware Specs & PSU Requirements (Buyer Reference)
+ */
+const MODEL_SPECS = {
+  "FRITZ!Box 6670 Cable": { conn: "DOCSIS 3.1 (2x2 OFDM)", wifi: "Wi-Fi 7 (2x2, 3.6 Gbps)", ports: "1x 2.5GbE + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, Zigbee, DVB-C" },
+  "FRITZ!Box 6690 Cable": { conn: "DOCSIS 3.1 (2x2 OFDM)", wifi: "Wi-Fi 6 (4x4, 6 Gbps)", ports: "1x 2.5GbE + 3x 1GbE", psu: "12V / 3.5A", extras: "DECT, 2x USB 3.0, DVB-C" },
+  "FRITZ!Box 6660 Cable": { conn: "DOCSIS 3.1 (2x2 OFDM)", wifi: "Wi-Fi 6 (2x2, 3 Gbps)", ports: "1x 2.5GbE + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, 1x USB 2.0, DVB-C" },
+  "FRITZ!Box 6591 Cable": { conn: "DOCSIS 3.1 (2x2 OFDM)", wifi: "Wi-Fi 5 (4x4, 2.5 Gbps)", ports: "4x 1GbE", psu: "12V / 3.5A", extras: "DECT, ISDN S0, 2x USB 3.0" },
+  "FRITZ!Box 6590 Cable": { conn: "DOCSIS 3.0 (32x8)", wifi: "Wi-Fi 5 (4x4, 2.5 Gbps)", ports: "4x 1GbE", psu: "12V / 3.5A", extras: "DECT, ISDN S0, 2x USB 2.0" },
+  "FRITZ!Box 6490 Cable": { conn: "DOCSIS 3.0 (24x8)", wifi: "Wi-Fi 5 (3x3, 1.75 Gbps)", ports: "4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0, DVB-C (Retail)" },
+  "FRITZ!Box 6430 Cable": { conn: "DOCSIS 3.0 (16x4)", wifi: "Wi-Fi 4 (450 Mbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "DECT, 2x USB 2.0" },
+  "FRITZ!Box 6360 / 6340 / 6320 Cable": { conn: "DOCSIS 3.0 (4x4)", wifi: "Wi-Fi 4 (300 Mbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "Legacy (Pre-2016)" },
+  "FRITZ!Box 7690": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 7 (4x4, 7.2 Gbps)", ports: "2x 2.5GbE + 2x 1GbE", psu: "12V / 2.5A", extras: "DECT, Zigbee, 1x USB 2.0" },
+  "FRITZ!Box 7590 AX": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 6 (4x4, 3.6 Gbps)", ports: "1x WAN + 4x 1GbE", psu: "12V / 3.5A", extras: "DECT, 2x USB 3.0, S0 (v1 only)" },
+  "FRITZ!Box 7590": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 5 (4x4, 2.5 Gbps)", ports: "1x WAN + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0, 2x USB 3.0" },
+  "FRITZ!Box 7580": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 5 (4x4, 2.5 Gbps)", ports: "1x WAN + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0, 2x USB 3.0" },
+  "FRITZ!Box 7560": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 5 (2x2, 1.3 Gbps)", ports: "4x 1GbE", psu: "12V / 1.8A", extras: "DECT, 1x USB 2.0" },
+  "FRITZ!Box 7530 AX": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 6 (2x3, 2.4 Gbps)", ports: "4x 1GbE", psu: "12V / 1.5A", extras: "DECT, 1x USB 2.0" },
+  "FRITZ!Box 7530": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "4x 1GbE", psu: "12V / 1.5A", extras: "DECT, 1x USB 3.0" },
+  "FRITZ!Box 7520": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "2x 1GbE + 2x 100M", psu: "12V / 1.5A", extras: "DECT, 1x USB 2.0 (1&1 OEM)" },
+  "FRITZ!Box 7510": { conn: "VDSL Supervectoring 35b (300 Mbps)", wifi: "Wi-Fi 6 (2.4 GHz, 600 Mbps)", ports: "4x 1GbE", psu: "12V / 1.5A", extras: "DECT, 1x USB 2.0" },
+  "FRITZ!Box 7490": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 5 (3x3, 1.75 Gbps)", ports: "4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0, 2x USB 3.0" },
+  "FRITZ!Box 7430": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 4 (2.4 GHz, 450 Mbps)", ports: "4x 100M", psu: "12V / 1.4A", extras: "DECT, 1x USB 2.0" },
+  "FRITZ!Box 7412": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 4 (2.4 GHz, 300 Mbps)", ports: "1x 100M", psu: "12V / 1.4A", extras: "DECT, 1&1 OEM" },
+  "FRITZ!Box 7390": { conn: "VDSL2 (50 Mbps)", wifi: "Wi-Fi 4 (300 Mbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "DECT, ISDN S0 (EOL)" },
+  "FRITZ!Box 7362 SL": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 4 (2.4 GHz, 450 Mbps)", ports: "2x 1GbE + 2x 100M", psu: "12V / 1.4A", extras: "DECT, 2x USB 2.0 (EOL)" },
+  "FRITZ!Box 7360": { conn: "VDSL2 (50–100 Mbps)", wifi: "Wi-Fi 4 (300 Mbps)", ports: "2x 1GbE + 2x 100M", psu: "12V / 1.4A", extras: "DECT (EOL)" },
+  "FRITZ!Box 7330": { conn: "ADSL2+ (24 Mbps)", wifi: "Wi-Fi 4 (300 Mbps)", ports: "1x 1GbE + 1x 100M", psu: "12V / 1.4A", extras: "DECT (EOL)" },
+  "FRITZ!Box 3490": { conn: "VDSL Vectoring (100 Mbps)", wifi: "Wi-Fi 5 (3x3, 1.75 Gbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "No DECT/Phone (EOL)" },
+  "FRITZ!Box 5690 Pro": { conn: "Fiber (AON/GPON) + VDSL 35b", wifi: "Wi-Fi 7 Tri-Band (18.5 Gbps)", ports: "1x 2.5GbE + 4x 1GbE", psu: "12V / 3.5A", extras: "DECT, Zigbee, SFP Cage" },
+  "FRITZ!Box 5690 XGS": { conn: "Fiber XGS-PON (10 Gbps)", wifi: "Wi-Fi 7 (4x4, 7.2 Gbps)", ports: "1x 10GbE + 4x 1GbE", psu: "12V / 3.5A", extras: "DECT, Zigbee, XGS-PON" },
+  "FRITZ!Box 5590 Fiber": { conn: "Fiber (AON / GPON / XGS-PON)", wifi: "Wi-Fi 6 (4x4, 3.6 Gbps)", ports: "1x 2.5GbE + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, 2x USB 3.0, SFP" },
+  "FRITZ!Box 5530 Fiber": { conn: "Fiber (AON / GPON / XGS-PON)", wifi: "Wi-Fi 6 (2x2, 3 Gbps)", ports: "1x 2.5GbE + 2x 1GbE", psu: "12V / 1.5A", extras: "DECT, SFP Cage" },
+  "FRITZ!Box 5491 / 5490 Fiber": { conn: "Fiber (5490=AON, 5491=GPON)", wifi: "Wi-Fi 5 (3x3, 1.75 Gbps)", ports: "4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0" },
+  "FRITZ!Box 4690": { conn: "WAN Router (No Modem)", wifi: "Wi-Fi 7 (4x4, 6.9 Gbps)", ports: "1x 10GbE WAN + 1x 10GbE + 3x 2.5GbE", psu: "12V / 3.5A", extras: "DECT, USB 3.0" },
+  "FRITZ!Box 4060": { conn: "WAN Router (No Modem)", wifi: "Wi-Fi 6 Tri-Band (6 Gbps)", ports: "1x 2.5GbE WAN + 3x 1GbE", psu: "12V / 2.5A", extras: "DECT, USB 3.0" },
+  "FRITZ!Box 4050": { conn: "WAN Router (No Modem)", wifi: "Wi-Fi 6 (2x2, 3 Gbps)", ports: "1x 1GbE WAN + 3x 1GbE", psu: "12V / 1.5A", extras: "DECT, USB 2.0" },
+  "FRITZ!Box 4040": { conn: "WAN Router (No Modem)", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "1x 1GbE WAN + 4x 1GbE", psu: "12V / 1.5A", extras: "USB 3.0 + USB 2.0" },
+  "FRITZ!Box 6860 5G": { conn: "5G / LTE Cat 19 (1.3 Gbps)", wifi: "Wi-Fi 6 (2x2, 3 Gbps)", ports: "1x 1GbE PoE+", psu: "PoE+ Injector", extras: "DECT, Outdoor IP54" },
+  "FRITZ!Box 6850 5G": { conn: "5G / LTE Cat 16 (1 Gbps)", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "DECT, SMA Antenna Ports" },
+  "FRITZ!Box 6850 LTE": { conn: "4G LTE Cat 4 (150 Mbps)", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "4x 1GbE", psu: "12V / 2.0A", extras: "DECT, SMA Antenna Ports" },
+  "FRITZ!Box 6890 LTE": { conn: "VDSL 35b + LTE Cat 6", wifi: "Wi-Fi 5 (4x4, 2.5 Gbps)", ports: "1x WAN + 4x 1GbE", psu: "12V / 2.5A", extras: "DECT, ISDN S0, Dual Failover" },
+  "FRITZ!Box 6820 LTE": { conn: "4G LTE Cat 4/6 (150–300 Mbps)", wifi: "Wi-Fi 4 (450 Mbps)", ports: "1x 1GbE", psu: "12V / 1.0A", extras: "Compact Travel Router" },
+  "FRITZ!Repeater 6000": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 6 Tri-Band (6 Gbps)", ports: "1x 2.5GbE + 1x 1GbE", psu: "12V / 2.0A", extras: "Dedicated 5GHz Backhaul" },
+  "FRITZ!Repeater 3000 AX": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 6 Tri-Band (4.2 Gbps)", ports: "2x 1GbE", psu: "12V / 1.5A", extras: "Dedicated 5GHz Backhaul" },
+  "FRITZ!Repeater 3000": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 5 Tri-Band (3 Gbps)", ports: "2x 1GbE", psu: "12V / 1.5A", extras: "Dedicated 5GHz Backhaul" },
+  "FRITZ!Repeater 2400": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 5 (4x4, 2.3 Gbps)", ports: "1x 1GbE", psu: "Wall-Plug (230V)", extras: "Compact Wall-Plug" },
+  "FRITZ!Repeater 1200 AX": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 6 (2x2, 3 Gbps)", ports: "1x 1GbE", psu: "Wall-Plug (230V)", extras: "Compact Wall-Plug" },
+  "FRITZ!Repeater 1200": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 5 (2x2, 1.26 Gbps)", ports: "1x 1GbE", psu: "Wall-Plug (230V)", extras: "Compact Wall-Plug" },
+  "FRITZ!Repeater 600": { conn: "Mesh Repeater (Wi-Fi Only)", wifi: "Wi-Fi 4 (2.4 GHz, 600 Mbps)", ports: "None", psu: "Wall-Plug (230V)", extras: "Ultra-Compact" },
+  "FRITZ!WLAN Repeater 1750E": { conn: "Mesh Repeater / LAN Bridge", wifi: "Wi-Fi 5 (3x3, 1.75 Gbps)", ports: "1x 1GbE", psu: "Wall-Plug (230V)", extras: "Legacy (EOL)" }
+};
+
 // Environment compatibility (Browser window + Node.js module export)
 if (typeof window !== 'undefined') {
   window.FRITZBOX_DATABASE = FRITZBOX_DATABASE;
+  window.MODEL_SPECS = MODEL_SPECS;
   window.AVM_OUIS = AVM_OUIS;
   window.PRODUCTION_YEAR_MAP = PRODUCTION_YEAR_MAP;
   window.DAY_NAMES = DAY_NAMES;
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { FRITZBOX_DATABASE, AVM_OUIS, PRODUCTION_YEAR_MAP, DAY_NAMES };
+  module.exports = { FRITZBOX_DATABASE, MODEL_SPECS, AVM_OUIS, PRODUCTION_YEAR_MAP, DAY_NAMES };
 }

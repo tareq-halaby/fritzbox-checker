@@ -573,59 +573,53 @@
     <!-- ==================== TAB 3: DATABASE EXPLORER ==================== -->
     <div id="tab-db" class="tab-content hidden space-y-5 animate-fadeIn">
       
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white" data-i18n="dbHeading">Model & Article Number Catalog</h2>
-          <p class="text-xs text-slate-400 mt-0.5" data-i18n="dbSubheading">Comprehensive directory of all retail and provider variants</p>
+      <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white" data-i18n="dbHeading">Model &amp; Article Number Catalog</h2>
+            <p class="text-xs text-slate-400 mt-0.5" data-i18n="dbSubheading">Comprehensive directory of all retail and provider variants with hardware specs</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+            <input 
+              type="text" 
+              id="dbSearchInput" 
+              data-i18n-placeholder="dbSearchPlaceholder"
+              placeholder="Search model or Art.-Nr..."
+              class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none w-full sm:w-56"
+            />
+            <select id="dbCategoryFilter" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <option value="all" data-i18n="dbFilterAll">All Categories</option>
+              <option value="cable" data-i18n="dbFilterCable">Cable (DOCSIS)</option>
+              <option value="dsl" data-i18n="dbFilterDsl">DSL / VDSL</option>
+              <option value="fiber" data-i18n="dbFilterFiber">Fiber (Glasfaser)</option>
+              <option value="wan" data-i18n="dbFilterWan">WAN / Mesh Router (No Modem)</option>
+              <option value="repeater" data-i18n="dbFilterRepeater">FRITZ!Repeater (Mesh)</option>
+              <option value="mobile" data-i18n="dbFilterMobile">Cellular (LTE / 5G)</option>
+            </select>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
-          <input 
-            type="text" 
-            id="dbSearchInput" 
-            data-i18n-placeholder="dbSearchPlaceholder"
-            placeholder="Search model or Art.-Nr..."
-            class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none w-full sm:w-56"
-          />
-          <select id="dbCategoryFilter" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-            <option value="all" data-i18n="dbFilterAll">All Categories</option>
-            <option value="cable" data-i18n="dbFilterCable">Cable (DOCSIS)</option>
-            <option value="dsl" data-i18n="dbFilterDsl">DSL / VDSL</option>
-            <option value="fiber" data-i18n="dbFilterFiber">Fiber (Glasfaser)</option>
-            <option value="wan" data-i18n="dbFilterWan">WAN / Mesh Router (No Modem)</option>
-            <option value="repeater" data-i18n="dbFilterRepeater">FRITZ!Repeater (Mesh)</option>
-            <option value="mobile" data-i18n="dbFilterMobile">Cellular (LTE / 5G)</option>
-          </select>
+        <!-- Status Filter Pills & Live Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/70">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold" id="dbStatusPills">
+            <button type="button" data-status-filter="all" class="db-status-pill active px-3 py-1.5 rounded-xl bg-indigo-600 text-white transition" data-i18n="dbStatusAll">All Editions</button>
+            <button type="button" data-status-filter="retail" class="db-status-pill px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 transition" data-i18n="dbStatusRetail">✅ Retail Only</button>
+            <button type="button" data-status-filter="danger" class="db-status-pill px-3 py-1.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800/60 transition" data-i18n="dbStatusBlocked">⛔ Blocked Rentals</button>
+            <button type="button" data-status-filter="warning" class="db-status-pill px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 transition" data-i18n="dbStatusBranded">⚠️ ISP / Int.</button>
+          </div>
+          <span id="dbCount" class="text-xs font-mono text-slate-400"></span>
         </div>
       </div>
 
       <p class="text-xs text-slate-400 px-1 flex items-center gap-1.5">
         <i class="fa-solid fa-hand-pointer text-indigo-500"></i>
-        <span data-i18n="dbClickHint">Click any row to run a full check</span>
+        <span data-i18n="dbClickHint">Click any Article Number to run a full compatibility check</span>
       </p>
 
-      <!-- Mobile Card List (visible on < md) -->
-      <div id="dbMobileCards" class="md:hidden space-y-3">
+      <!-- Grouped Model Comparison Cards -->
+      <div id="dbCatalogGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Rendered via JS -->
-      </div>
-
-      <!-- Desktop Table (visible on >= md) -->
-      <div class="hidden md:block bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-400 font-bold">
-              <tr>
-                <th class="p-3.5" data-i18n="dbColModel">Model & Category</th>
-                <th class="p-3.5" data-i18n="dbColArtNo">Article Number</th>
-                <th class="p-3.5" data-i18n="dbColStatus">Status</th>
-                <th class="p-3.5" data-i18n="dbColDetails">Provider / Description</th>
-              </tr>
-            </thead>
-            <tbody id="dbTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
-              <!-- Rendered via JS -->
-            </tbody>
-          </table>
-        </div>
       </div>
 
     </div>
