@@ -3,8 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>FRITZ!Box Branding & Hardware Checker</title>
+  <title>FRITZ!Box Branding &amp; Hardware Checker — Retail vs. ISP-Locked Lookup</title>
+  <meta name="description" content="Free FRITZ!Box Branding &amp; Hardware Checker: Instantly check AVM article numbers (2000 xxxx), decode serial numbers (manufacturing date &amp; 5-year warranty), verify MAC OUIs, and avoid blocked Vodafone/PŸUR/Unitymedia rental routers before buying used.">
+  <meta name="keywords" content="FRITZ!Box branding checker, FRITZ!Box Artikelnummer prüfen, 2000 2910 vs 2000 2913, 2000 2827, 2000 2857, Vodafone Leihgerät erkennen, unbranded FRITZ!Box, Routerfreiheit, AVM serial number decoder, jason_boxinfo.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="tareq-halaby">
   <meta name="theme-color" content="#0f172a">
+
+  <!-- Canonical & Discovery -->
+  <link rel="canonical" href="https://tareq-halaby.github.io/fritzbox-checker/">
+  <link rel="alternate" hreflang="en" href="https://tareq-halaby.github.io/fritzbox-checker/">
+  <link rel="alternate" hreflang="de" href="https://tareq-halaby.github.io/fritzbox-checker/">
+  <link rel="alternate" hreflang="x-default" href="https://tareq-halaby.github.io/fritzbox-checker/">
+  <link rel="alternate" type="text/plain" title="LLM Context Summary" href="https://tareq-halaby.github.io/fritzbox-checker/llms.txt">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FRITZ!Box Branding &amp; Hardware Checker">
+  <meta property="og:title" content="FRITZ!Box Branding &amp; Hardware Checker — Unbranded Retail vs. ISP Rental">
+  <meta property="og:description" content="Verify any FRITZ!Box article number (2000 xxxx), serial number, or MAC address before buying secondhand. Detect Vodafone, PŸUR, 1&amp;1, and O2 branding instantly.">
+  <meta property="og:url" content="https://tareq-halaby.github.io/fritzbox-checker/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FRITZ!Box Branding &amp; Hardware Checker">
+  <meta name="twitter:description" content="Check FRITZ!Box article numbers, decode serial dates &amp; warranty, and avoid blocked ISP cable rental boxes before buying used.">
+
+  <!-- Structured Data (WebApplication + FAQPage + BreadcrumbList) for Google Rich Results & AI Overviews -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://tareq-halaby.github.io/fritzbox-checker/#app",
+        "name": "FRITZ!Box Branding & Hardware Checker",
+        "url": "https://tareq-halaby.github.io/fritzbox-checker/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "de"],
+        "description": "Free online inspector to verify whether an AVM FRITZ!Box router or repeater is unbranded retail hardware (Freie Handelsware) or an ISP-locked rental unit (Vodafone, Kabel Deutschland, Unitymedia, PŸUR, O2, 1&1), plus serial number production date & 5-year warranty decoding.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "featureList": [
+          "Article Number (2000 xxxx) Retail vs. ISP Rental Lookup across 36+ AVM models",
+          "DIN EN 60062 Serial Number Production Date & 5-Year AVM Warranty Decoder",
+          "MAC Address & AVM OUI Hardware Authenticity Check",
+          "Live Network OEM Branding Probe (jason_boxinfo.xml & EVA/ADAM2 FTP)",
+          "Secondhand Marketplace Seller Message Generator (EN & DE)"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "FRITZ!Box Branding Checker",
+            "item": "https://tareq-halaby.github.io/fritzbox-checker/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I check if a FRITZ!Box is branded or unbranded (retail) before buying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the 8-digit AVM Article Number (Artikelnummer / Art.-Nr., starting with 2000) printed on the white sticker on the bottom of the router. Retail editions (e.g., 2000 2910 for 6660 Cable, 2000 2965 for 6690 Cable, 2000 2857 for 6591 Cable, 2000 2778 for 6490 Cable) are unbranded and eligible for activation under Router Freedom, whereas ISP rental numbers (e.g., 2000 2932, 2000 2827, 2000 2657) are blocked by cable operators."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between FRITZ!Box 6660 Cable 2000 2910, 2000 2913, and 2000 2932?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2000 2910 is the official unbranded German retail edition of the FRITZ!Box 6660 Cable. 2000 2913 is an international/provider variant commonly issued by PŸUR (Tele Columbus) and regional ISPs—if it was a rental box, Vodafone or PŸUR will block activation unless the CM-MAC was released. 2000 2932 is a Vodafone rental unit and cannot be activated on another customer's cable line."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I decode the manufacturing date and warranty from a FRITZ!Box serial number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first 4 characters of an AVM serial number follow DIN EN 60062: the 1st letter indicates the production year (e.g., M=2020, N=2021, P=2022, R=2023, S=2024, T=2025), the next 2 digits are the calendar week (01–53), and the 4th digit is the day of the week (1=Monday to 7=Sunday). AVM provides a 5-year manufacturer warranty from purchase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a 1&1 branded FRITZ!Box (7590, 7530, 7520) be used with Telekom or Vodafone DSL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlike cable DOCSIS routers, DSL FRITZ!Box models with 1&1 branding (such as 2000 2808 for 7590 or 2000 2883 for 7520) have no carrier activation lock and work on Telekom, Vodafone DSL, O2, and other DSL providers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check FRITZ!Box OEM branding live on my network?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open http://192.168.178.1/jason_boxinfo.xml or http://fritz.box/jason_boxinfo.xml in a browser while connected to the router and inspect the <j:OEM> tag ('avm' = unbranded retail, '1und1' = 1&1, 'kdg' = Vodafone/Kabel Deutschland). You can also query the EVA/ADAM2 bootloader on FTP port 21 during the first 5 seconds of boot with 'quote GETENV firmware_version'."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -302,6 +415,56 @@
           </div>
         </div>
       </div>
+
+      <!-- Visible FAQ Section (for Google Rich Results & AI Overviews) -->
+      <section aria-labelledby="faqHeading" class="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 id="faqHeading" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-circle-question text-indigo-600 dark:text-indigo-400"></i>
+          <span>Frequently Asked Questions (FRITZ!Box Retail vs. ISP-Locked)</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <details class="group p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800" open>
+            <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>How do I check if a FRITZ!Box is unbranded before buying?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+              Check the 8-digit <strong>Article Number (Art.-Nr., starting with 2000)</strong> on the bottom sticker. Retail editions (like <code>2000 2910</code> for 6660, <code>2000 2965</code> for 6690, <code>2000 2857</code> for 6591) are unbranded, whereas rental numbers (<code>2000 2932</code>, <code>2000 2827</code>, <code>2000 2657</code>) are blocked by cable providers.
+            </p>
+          </details>
+
+          <details class="group p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800" open>
+            <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>What is the difference between 2000 2910, 2000 2913, and 2000 2932?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+              On the FRITZ!Box 6660 Cable, <code>2000 2910</code> is German free retail. <code>2000 2913</code> is the international/PŸUR edition (verify CM-MAC release if used). <code>2000 2932</code> is a Vodafone rental unit and will be refused activation on other cable lines.
+            </p>
+          </details>
+
+          <details class="group p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>How do I decode the FRITZ!Box serial number date &amp; warranty?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+              The first 4 characters follow DIN EN 60062: Letter = Year (<code>M</code>=2020, <code>N</code>=2021, <code>P</code>=2022, <code>R</code>=2023, <code>S</code>=2024, <code>T</code>=2025), next 2 digits = Calendar Week, 4th digit = Day of Week (1=Mon–7=Sun).
+            </p>
+          </details>
+
+          <details class="group p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>Do 1&amp;1 branded DSL FRITZ!Boxes work on Telekom or Vodafone?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+              Yes. Unlike cable routers, 1&amp;1 DSL editions (such as 7590 <code>2000 2808</code> or 7520 <code>2000 2883</code>) have no network activation lock and work on all German DSL providers.
+            </p>
+          </details>
+        </div>
+      </section>
 
     </div>
 

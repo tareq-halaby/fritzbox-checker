@@ -858,6 +858,20 @@ function performCheck(query) {
   }
 
   const res = runSmartCheck(query);
+
+  // Dynamic SEO title for shareable links & search crawlers
+  if (typeof document !== 'undefined') {
+    if (res.articleResult) {
+      const a = res.articleResult;
+      const statusTag = a.article.status === "retail" ? "Unbranded Retail" : "ISP Branded";
+      document.title = `${a.article.artNo} — ${a.model} (${statusTag}) | FRITZ!Box Branding Checker`;
+    } else if (res.modelMatches && res.modelMatches.length > 0) {
+      document.title = `${res.modelMatches[0].model} | FRITZ!Box Branding Checker`;
+    } else {
+      document.title = `${query.trim()} | FRITZ!Box Branding & Hardware Checker`;
+    }
+  }
+
   renderResults(res, container);
   container.classList.remove("hidden");
   container.scrollIntoView({ behavior: "smooth", block: "nearest" });

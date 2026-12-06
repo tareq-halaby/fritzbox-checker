@@ -1,0 +1,48 @@
+# FRITZ!Box Branding & Hardware Checker
+
+> Free web tool & CLI to check whether an AVM FRITZ!Box is unbranded retail hardware ("Freie Handelsware") or an ISP-branded / rental device ("Leihgerät") before buying secondhand.
+
+Live Tool: https://tareq-halaby.github.io/fritzbox-checker/
+Source Repository: https://github.com/tareq-halaby/fritzbox-checker
+
+## What This Tool Solves
+In Germany and Europe, secondhand marketplaces (eBay, Kleinanzeigen) frequently list former ISP rental cable routers (Vodafone, Unitymedia, Kabel Deutschland, PŸUR / Tele Columbus, O2). Under the German Router Freedom Law (§ 73 TKG / Routerfreiheit), only unbranded retail devices are guaranteed activation on customer cable lines; unreturned or provider-owned rental units are blocked by CM-MAC blacklists.
+
+This tool verifies:
+1. **Article Number (Artikelnummer / Art.-Nr., 2000 xxxx)**: Distinguishes retail (`avm`) vs. ISP rental (`kdg`, `lgi`, `otwo`, `1und1`) across 36 AVM FRITZ!Box & FRITZ!Repeater models.
+2. **Serial Number (DIN EN 60062)**: Decodes the exact production year, calendar week, day of week, 5-year AVM warranty status, and whether the unit predates Router Freedom (August 1, 2016).
+3. **MAC Address & OUI**: Verifies authentic AVM MAC prefixes (e.g. `00:04:0E`, `34:81:C4`).
+4. **Live Network & Bootloader Check**: Queries `/jason_boxinfo.xml` (`<j:OEM>`) or documents EVA/ADAM2 FTP (`quote GETENV firmware_version`).
+
+## Key FRITZ!Box Article Numbers Reference (Retail vs. ISP Branded)
+
+### Cable (DOCSIS 3.1 / 3.0) — High Activation-Block Risk if Rental
+- **FRITZ!Box 6690 Cable**: `2000 2965` (Retail DE), `2000 2995` (Retail Int.) vs. `2000 2984` / `2000 3018` (Vodafone/ISP Rental - Blocked)
+- **FRITZ!Box 6670 Cable**: `2000 3047` (Retail DE) vs. `2000 3072` (Vodafone/ISP Rental - Blocked)
+- **FRITZ!Box 6660 Cable**: `2000 2910` (Retail DE), `2000 2984` / `2000 2985` (Retail Int.) vs. `2000 2913` (Int./PŸUR Edition - Check CM-MAC release), `2000 2932` (Vodafone Rental - Blocked), `2000 2933` (O2/Provider Rental - Blocked)
+- **FRITZ!Box 6591 Cable**: `2000 2857` (Retail DE), `2000 2844` (Retail Int.) vs. `2000 2827` / `2000 2828` / `2000 2858` (Vodafone/Unitymedia Rental - Blocked)
+- **FRITZ!Box 6490 Cable**: `2000 2778` (Retail DE) vs. `2000 2657` (Kabel Deutschland/Vodafone Rental - Blocked), `2000 2691` (Unitymedia Rental - Blocked)
+
+### DSL / VDSL — Provider Branding (1&1) Works on All DSL Carriers
+- **FRITZ!Box 7690**: `2000 3042` (Retail) vs. `2000 3051` (1&1 Black Edition)
+- **FRITZ!Box 7590 AX**: `2000 2929` (Retail v1 w/ ISDN S0), `2000 2998` (Retail v2 w/o S0), `2000 2977` (Int.) vs. `2000 2935` (1&1)
+- **FRITZ!Box 7590**: `2000 2784` (Retail DE), `2000 2804` (Int.) vs. `2000 2808` / `2000 2826` (1&1)
+- **FRITZ!Box 7530 AX**: `2000 2930` / `2000 2944` (Retail) vs. `2000 2946` (1&1)
+- **FRITZ!Box 7520**: `2000 2883` (1&1 Exclusive OEM; works on all DSL lines)
+- **FRITZ!Box 7412**: `2000 2698` / `2000 2759` (1&1 Exclusive OEM; works on all DSL lines)
+
+### Fiber & Combo (Wi-Fi 7 / Wi-Fi 6)
+- **FRITZ!Box 5690 Pro**: `2000 3043` (Retail Fiber + DSL Combo)
+- **FRITZ!Box 5590 Fiber**: `2000 2981` (Retail AON+GPON), `2000 3004` (AON), `2000 3005` (GPON)
+- **FRITZ!Box 5530 Fiber**: `2000 2936` (Retail AON+GPON)
+
+### WAN Routers & Repeaters (Never ISP-Locked)
+- **FRITZ!Box 4060**: `2000 2931` (Retail WAN Router, no modem)
+- **FRITZ!Box 4040**: `2000 2763` (Retail WAN Router, no modem)
+- **FRITZ!Repeater 6000**: `2000 2908` (Retail DE), `2000 2953` (Retail Int.)
+- **FRITZ!Repeater 3000 AX**: `2000 2988` (Retail DE), `2000 2991` (Retail Int.)
+- **FRITZ!Repeater 1200 AX**: `2000 2974` (Retail DE)
+
+## Deep-Link Query Format
+To link directly to a specific check:
+`https://tareq-halaby.github.io/fritzbox-checker/?q=2000%202910`
