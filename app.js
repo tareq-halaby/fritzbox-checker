@@ -163,7 +163,12 @@ const I18N = {
     httpsNoticeTitle: "Browser Security Notice (HTTPS → Local HTTP)",
     httpsNoticeDesc: "You are viewing this page over HTTPS (GitHub Pages). Modern browsers block HTTPS websites from fetching local http://192.168.178.1 addresses automatically. Use one of these instant 1-click methods instead:",
     openDirectXml: "Open http://fritz.box/jason_boxinfo.xml directly",
-    copyPsCmd: "Copy PowerShell Command"
+    copyPsCmd: "Copy PowerShell Command",
+    mobTabCheck: "Check",
+    mobTabLive: "Live",
+    mobTabDb: "Catalog",
+    mobTabGuide: "Guide",
+    pasteBtn: "Paste"
   },
 
   de: {
@@ -322,7 +327,12 @@ const I18N = {
     httpsNoticeTitle: "Browser-Sicherheitshinweis (HTTPS → Lokales HTTP)",
     httpsNoticeDesc: "Sie nutzen diese Seite über HTTPS (GitHub Pages). Moderne Browser blockieren automatische Abfragen an lokale http://192.168.178.1 Adressen. Nutzen Sie stattdessen eine dieser 1-Klick-Methoden:",
     openDirectXml: "http://fritz.box/jason_boxinfo.xml direkt öffnen",
-    copyPsCmd: "PowerShell-Befehl kopieren"
+    copyPsCmd: "PowerShell-Befehl kopieren",
+    mobTabCheck: "Prüfen",
+    mobTabLive: "Live",
+    mobTabDb: "Katalog",
+    mobTabGuide: "Ratgeber",
+    pasteBtn: "Einfügen"
   }
 };
 
@@ -651,12 +661,33 @@ function initUI() {
   // Initialize static translations
   updateStaticTranslations();
 
-  // Tab switching
+  // Tab switching (Desktop + Mobile bottom nav)
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
       switchToTab(tab.getAttribute("data-tab"));
     });
   });
+  document.querySelectorAll(".nav-tab-mobile").forEach(tab => {
+    tab.addEventListener("click", () => {
+      switchToTab(tab.getAttribute("data-tab"));
+    });
+  });
+
+  // Paste from Clipboard button
+  const pasteBtn = document.getElementById("pasteBtn");
+  if (pasteBtn && navigator.clipboard) {
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text && searchInput) {
+          searchInput.value = text.trim();
+          performCheck(text.trim());
+        }
+      } catch (e) {
+        if (searchInput) searchInput.focus();
+      }
+    });
+  }
 
   // Guided Sticker Fields toggle & submit
   const guidedToggleBtn = document.getElementById("guidedToggleBtn");
@@ -756,16 +787,28 @@ function initUI() {
 
 function switchToTab(targetId) {
   const tabs = document.querySelectorAll(".nav-tab");
+  const mobileTabs = document.querySelectorAll(".nav-tab-mobile");
   const tabContents = document.querySelectorAll(".tab-content");
 
   tabs.forEach(t => {
     const isTarget = t.getAttribute("data-tab") === targetId;
     if (isTarget) {
-      t.classList.add("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
-      t.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+      t.classList.add("active", "bg-indigo-600", "text-white", "shadow-sm");
+      t.classList.remove("text-slate-600", "dark:text-slate-300", "hover:bg-slate-200/70", "dark:hover:bg-slate-800");
     } else {
-      t.classList.remove("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
-      t.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400");
+      t.classList.remove("active", "bg-indigo-600", "text-white", "shadow-sm");
+      t.classList.add("text-slate-600", "dark:text-slate-300", "hover:bg-slate-200/70", "dark:hover:bg-slate-800");
+    }
+  });
+
+  mobileTabs.forEach(t => {
+    const isTarget = t.getAttribute("data-tab") === targetId;
+    if (isTarget) {
+      t.classList.add("active", "text-indigo-600", "dark:text-indigo-400", "bg-indigo-50", "dark:bg-indigo-950/50");
+      t.classList.remove("text-slate-500", "dark:text-slate-400");
+    } else {
+      t.classList.remove("active", "text-indigo-600", "dark:text-indigo-400", "bg-indigo-50", "dark:bg-indigo-950/50");
+      t.classList.add("text-slate-500", "dark:text-slate-400");
     }
   });
 
@@ -776,6 +819,10 @@ function switchToTab(targetId) {
       c.classList.add("hidden");
     }
   });
+
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function copyTextWithFeedback(text, btnEl) {
@@ -1342,17 +1389,19 @@ function inspectFromCatalog(artNo) {
   performCheck(artNo);
 }
 
-// Render Database Explorer Table
+// Render Database Explorer Table (Desktop Table + Mobile Cards)
 function renderDatabaseTable() {
   const tbody = document.getElementById("dbTableBody");
+  const mobileContainer = document.getElementById("dbMobileCards");
   const searchInput = document.getElementById("dbSearchInput");
   const filterCategory = document.getElementById("dbCategoryFilter");
-  if (!tbody) return;
+  if (!tbody && !mobileContainer) return;
 
   const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
   const cat = filterCategory ? filterCategory.value : "all";
 
   let rowsHtml = "";
+  let cardsHtml = "";
 
   FRITZBOX_DATABASE.forEach(item => {
     if (cat !== "all") {
@@ -1374,10 +1423,10 @@ function renderDatabaseTable() {
     item.articleNumbers.forEach((art) => {
       const isRetail = art.status === "retail";
       const badge = isRetail
-        ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Retail (Free)</span>`
+        ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Retail (Free)</span>`
         : (art.risk === "danger"
-          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">Rental (Blocked)</span>`
-          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Branded (ISP)</span>`);
+          ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">Rental (Blocked)</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Branded (ISP)</span>`);
 
       const artDetails = currentLang === 'de' ? (art.details_de || art.details) : art.details;
 
@@ -1398,6 +1447,23 @@ function renderDatabaseTable() {
           </td>
         </tr>
       `;
+
+      cardsHtml += `
+        <div onclick="inspectFromCatalog('${escapeHtml(art.artNo)}')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm active:scale-[0.99] transition cursor-pointer space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(item.model)}</h4>
+              <span class="text-[11px] text-slate-400">${escapeHtml(item.category)}</span>
+            </div>
+            <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 shrink-0">${escapeHtml(art.artNo)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            ${badge}
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${escapeHtml(art.provider)}</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">${escapeHtml(artDetails)}</p>
+        </div>
+      `;
     });
   });
 
@@ -1409,9 +1475,15 @@ function renderDatabaseTable() {
         </td>
       </tr>
     `;
+    cardsHtml = `
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
+        ${escapeHtml(t("dbNoMatches"))}
+      </div>
+    `;
   }
 
-  tbody.innerHTML = rowsHtml;
+  if (tbody) tbody.innerHTML = rowsHtml;
+  if (mobileContainer) mobileContainer.innerHTML = cardsHtml;
 }
 
 // Utility: escape HTML
