@@ -143,7 +143,27 @@ const I18N = {
     noInputDesc: "Please enter an Article Number (e.g. 2000 2910, 2000 2913), a Serial Number (e.g. N514...), or a model name.",
     notFoundTitle: "No Exact Database Match",
     notFoundDesc: "The input could not be found directly in the pre-indexed database.",
-    fallbackArtDetected: "Valid AVM Article Number Detected (2000 Series)"
+    fallbackArtDetected: "Valid AVM Article Number Detected (2000 Series)",
+
+    // Enhanced 100% Assistance Keys
+    shareLinkBtn: "Copy Share Link",
+    copiedFeedback: "Copied!",
+    guidedToggle: "Or fill individual sticker fields",
+    guidedCheckBtn: "Analyze Sticker Fields",
+    compatTitle: "Where Will This Device Work?",
+    compatCable: "Cable ISP Activation (Vodafone / PŸUR / O2)",
+    compatDsl: "DSL Line (Telekom / 1&1 / Vodafone / O2)",
+    compatMesh: "Mesh Repeater / IP Client (behind another router)",
+    compatUpdates: "Direct AVM Firmware Updates",
+    sellerMsgTitle: "Copyable Message to Send the Seller Before Buying",
+    sellerMsgCopy: "Copy Message",
+    dbFilterWan: "WAN / Mesh Router (No Modem)",
+    dbFilterRepeater: "FRITZ!Repeater (Mesh)",
+    dbClickHint: "Click any row to run a full check",
+    httpsNoticeTitle: "Browser Security Notice (HTTPS → Local HTTP)",
+    httpsNoticeDesc: "You are viewing this page over HTTPS (GitHub Pages). Modern browsers block HTTPS websites from fetching local http://192.168.178.1 addresses automatically. Use one of these instant 1-click methods instead:",
+    openDirectXml: "Open http://fritz.box/jason_boxinfo.xml directly",
+    copyPsCmd: "Copy PowerShell Command"
   },
 
   de: {
@@ -282,7 +302,27 @@ const I18N = {
     noInputDesc: "Bitte geben Sie eine Artikelnummer (z. B. 2000 2910, 2000 2913), eine Seriennummer (z. B. N514...) oder einen Modellnamen ein.",
     notFoundTitle: "Kein exakter Treffer in der Datenbank",
     notFoundDesc: "Die Eingabe konnte nicht direkt zugeordnet werden.",
-    fallbackArtDetected: "Gültige AVM-Artikelnummer erkannt (2000er Serie)"
+    fallbackArtDetected: "Gültige AVM-Artikelnummer erkannt (2000er Serie)",
+
+    // Enhanced 100% Assistance Keys
+    shareLinkBtn: "Link kopieren",
+    copiedFeedback: "Kopiert!",
+    guidedToggle: "Oder Felder einzeln vom Typenschild eingeben",
+    guidedCheckBtn: "Typenschild-Felder prüfen",
+    compatTitle: "Wo funktioniert dieses Gerät?",
+    compatCable: "Kabel-Aktivierung (Vodafone / PŸUR / O2)",
+    compatDsl: "DSL-Anschluss (Telekom / 1&1 / Vodafone / O2)",
+    compatMesh: "Mesh-Repeater / IP-Client (hinter anderem Router)",
+    compatUpdates: "Direkte AVM-Firmware-Updates",
+    sellerMsgTitle: "Nachrichtenvorlage für den Verkäufer (vor dem Kauf senden)",
+    sellerMsgCopy: "Nachricht kopieren",
+    dbFilterWan: "WAN / Mesh-Router (Ohne Modem)",
+    dbFilterRepeater: "FRITZ!Repeater (Mesh)",
+    dbClickHint: "Klicken Sie auf eine Zeile für die Detailprüfung",
+    httpsNoticeTitle: "Browser-Sicherheitshinweis (HTTPS → Lokales HTTP)",
+    httpsNoticeDesc: "Sie nutzen diese Seite über HTTPS (GitHub Pages). Moderne Browser blockieren automatische Abfragen an lokale http://192.168.178.1 Adressen. Nutzen Sie stattdessen eine dieser 1-Klick-Methoden:",
+    openDirectXml: "http://fritz.box/jason_boxinfo.xml direkt öffnen",
+    copyPsCmd: "PowerShell-Befehl kopieren"
   }
 };
 
@@ -528,7 +568,7 @@ function parseRawInput(text) {
     result.macAddress = macMatch[0];
   }
 
-  const modelMatch = text.match(/\b(6690|6660|6591|6590|6490|6430|7690|7590|7530|7520|7510|7490|7430|7390|7362|5590|5530|5491|5490|6850|6890|6820)\b/i);
+  const modelMatch = text.match(/\b(6690|6670|6660|6591|6590|6490|6430|7690|7590|7580|7560|7530|7520|7510|7490|7430|7412|7390|7362|5690|5590|5530|5491|5490|4060|4040|6850|6890|6820|6000|3000|2400|1200)\b/i);
   if (modelMatch) {
     result.modelQuery = modelMatch[0];
   }
@@ -614,21 +654,30 @@ function initUI() {
   // Tab switching
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-tab");
-      tabs.forEach(t => t.classList.remove("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400"));
-      tabs.forEach(t => t.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400"));
-      tab.classList.add("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
-      tab.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
-
-      tabContents.forEach(c => {
-        if (c.id === target) {
-          c.classList.remove("hidden");
-        } else {
-          c.classList.add("hidden");
-        }
-      });
+      switchToTab(tab.getAttribute("data-tab"));
     });
   });
+
+  // Guided Sticker Fields toggle & submit
+  const guidedToggleBtn = document.getElementById("guidedToggleBtn");
+  const guidedForm = document.getElementById("guidedForm");
+  const guidedCheckBtn = document.getElementById("guidedCheckBtn");
+  if (guidedToggleBtn && guidedForm) {
+    guidedToggleBtn.addEventListener("click", () => {
+      guidedForm.classList.toggle("hidden");
+    });
+  }
+  if (guidedCheckBtn) {
+    guidedCheckBtn.addEventListener("click", () => {
+      const m = document.getElementById("gfModel")?.value.trim() || "";
+      const a = document.getElementById("gfArt")?.value.trim() || "";
+      const s = document.getElementById("gfSerial")?.value.trim() || "";
+      const mac = document.getElementById("gfMac")?.value.trim() || "";
+      const combined = [m, a, s, mac].filter(Boolean).join(" ");
+      if (searchInput) searchInput.value = combined;
+      performCheck(combined);
+    });
+  }
 
   // Sample pill quick clicks
   samplePills.forEach(pill => {
@@ -652,8 +701,14 @@ function initUI() {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
-      if (resultsContainer) resultsContainer.innerHTML = "";
-      resultsContainer.classList.add("hidden");
+      if (resultsContainer) {
+        resultsContainer.innerHTML = "";
+        resultsContainer.classList.add("hidden");
+      }
+      if (typeof window !== 'undefined' && window.history?.replaceState) {
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, "", cleanUrl);
+      }
     });
   }
 
@@ -687,6 +742,50 @@ function initUI() {
   if (dbCategoryFilter) {
     dbCategoryFilter.addEventListener("change", () => renderDatabaseTable());
   }
+
+  // Auto-run check if ?q=... is in URL
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q && q.trim() && searchInput) {
+      searchInput.value = q.trim();
+      performCheck(q.trim());
+    }
+  }
+}
+
+function switchToTab(targetId) {
+  const tabs = document.querySelectorAll(".nav-tab");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  tabs.forEach(t => {
+    const isTarget = t.getAttribute("data-tab") === targetId;
+    if (isTarget) {
+      t.classList.add("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
+      t.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+    } else {
+      t.classList.remove("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
+      t.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400");
+    }
+  });
+
+  tabContents.forEach(c => {
+    if (c.id === targetId) {
+      c.classList.remove("hidden");
+    } else {
+      c.classList.add("hidden");
+    }
+  });
+}
+
+function copyTextWithFeedback(text, btnEl) {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText(text).then(() => {
+    if (!btnEl) return;
+    const orig = btnEl.innerHTML;
+    btnEl.innerHTML = `✅ ${escapeHtml(t("copiedFeedback"))}`;
+    setTimeout(() => { btnEl.innerHTML = orig; }, 1800);
+  });
 }
 
 // Perform unified smart check and render results
@@ -703,6 +802,12 @@ function performCheck(query) {
     `;
     container.classList.remove("hidden");
     return;
+  }
+
+  // Sync URL ?q=...
+  if (typeof window !== 'undefined' && window.history?.replaceState) {
+    const newUrl = `${window.location.pathname}?q=${encodeURIComponent(query.trim())}`;
+    window.history.replaceState({}, "", newUrl);
   }
 
   const res = runSmartCheck(query);
@@ -803,6 +908,9 @@ function renderResults(res, container) {
       badgeText = t("badgeInternational");
     }
 
+    const compatHtml = buildCompatibilityMatrix(category, art);
+    const sellerMsg = buildSellerMessage(model, category, art);
+
     html += `
       <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
         <div class="p-6 border-b border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4">
@@ -810,16 +918,21 @@ function renderResults(res, container) {
             <div class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badgeClass} mb-2">
               ${badgeText}
             </div>
-            <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
               ${escapeHtml(model)}
               <span class="text-sm font-normal px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
                 ${escapeHtml(category)}
               </span>
             </h2>
           </div>
-          <div class="text-right">
-            <span class="text-xs uppercase tracking-wider text-slate-400 block font-semibold">${escapeHtml(t("testedArtNo"))}</span>
-            <span class="text-xl font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(art.artNo)}</span>
+          <div class="flex items-center gap-4">
+            <button onclick="copyTextWithFeedback(window.location.href, this)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-share-nodes"></i> ${escapeHtml(t("shareLinkBtn"))}
+            </button>
+            <div class="text-right">
+              <span class="text-xs uppercase tracking-wider text-slate-400 block font-semibold">${escapeHtml(t("testedArtNo"))}</span>
+              <span class="text-xl font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(art.artNo)}</span>
+            </div>
           </div>
         </div>
 
@@ -845,10 +958,25 @@ function renderResults(res, container) {
             </div>
           </div>
 
+          ${compatHtml}
+
           <div class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800 text-sm">
             <p class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(t("fieldDetails"))}</p>
             <p class="text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(artDetails)}</p>
             ${tips ? `<p class="mt-2 text-indigo-600 dark:text-indigo-400 font-medium">💡 ${escapeHtml(t("fieldTip"))} ${escapeHtml(tips)}</p>` : ""}
+          </div>
+
+          <!-- Seller Message Generator -->
+          <div class="p-4 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-xl border border-indigo-200 dark:border-indigo-800/70 text-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-indigo-700 dark:text-indigo-300 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-regular fa-comment-dots"></i> ${escapeHtml(t("sellerMsgTitle"))}
+              </span>
+              <button onclick="copyTextWithFeedback(document.getElementById('sellerMsgBox').textContent, this)" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                📋 ${escapeHtml(t("sellerMsgCopy"))}
+              </button>
+            </div>
+            <p id="sellerMsgBox" class="text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/80 p-3 rounded-lg border border-indigo-100 dark:border-slate-800 font-sans leading-relaxed">${escapeHtml(sellerMsg)}</p>
           </div>
         </div>
       </div>
@@ -1002,6 +1130,75 @@ function renderResults(res, container) {
   container.innerHTML = html;
 }
 
+// Build Compatibility Matrix for 100% Buyer Clarity
+function buildCompatibilityMatrix(category, art) {
+  const catLower = (category || "").toLowerCase();
+  const isCable = catLower.includes("cable");
+  const isDsl = catLower.includes("dsl");
+  const isFiber = catLower.includes("fiber");
+  const isRepeater = catLower.includes("repeater");
+  const isWan = catLower.includes("wan");
+  const isRetail = art.status === "retail";
+  const isDanger = art.risk === "danger";
+
+  const yes = (text) => `<div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-2"><span>✅</span><span>${escapeHtml(text)}</span></div>`;
+  const warn = (text) => `<div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-medium flex items-center gap-2"><span>⚠️</span><span>${escapeHtml(text)}</span></div>`;
+  const no = (text) => `<div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 text-xs font-medium flex items-center gap-2"><span>⛔</span><span>${escapeHtml(text)}</span></div>`;
+  const na = (text) => `<div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 text-slate-400 text-xs flex items-center gap-2"><span>➖</span><span>${escapeHtml(text)}</span></div>`;
+
+  let cableCell = na(t("compatCable"));
+  if (isCable) {
+    cableCell = isRetail ? yes(t("compatCable")) : (isDanger ? no(t("compatCable")) : warn(t("compatCable")));
+  }
+
+  let dslCell = na(t("compatDsl"));
+  if (isDsl) {
+    dslCell = yes(t("compatDsl"));
+  }
+
+  let meshCell = yes(t("compatMesh"));
+  let updatesCell = isDanger ? warn(t("compatUpdates")) : yes(t("compatUpdates"));
+
+  return `
+    <div class="space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">${escapeHtml(t("compatTitle"))}</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${cableCell}
+        ${dslCell}
+        ${meshCell}
+        ${updatesCell}
+      </div>
+    </div>
+  `;
+}
+
+// Build Copyable Seller Message (EN & DE)
+function buildSellerMessage(model, category, art) {
+  const catLower = (category || "").toLowerCase();
+  const isCable = catLower.includes("cable");
+  const isFiber = catLower.includes("fiber");
+  const isDe = currentLang === 'de';
+
+  if (isCable && art.risk === "danger") {
+    return isDe
+      ? `Hallo, laut Artikelnummer (${art.artNo}) handelt es sich bei dieser ${model} um ein Provider-Leihgerät (${art.provider}). Wurde das Gerät offiziell abgekauft/freigegeben, oder wird es nur als Mesh-Repeater verkauft?`
+      : `Hi, according to the article number (${art.artNo}), this ${model} is an ISP rental edition (${art.provider}). Was it officially bought out and released from your cable contract, or is it only usable as a Mesh repeater?`;
+  }
+  if (isCable) {
+    return isDe
+      ? `Hallo, ich habe Interesse an der ${model} (Art.-Nr. ${art.artNo}). Könnten Sie mir bitte kurz bestätigen, dass die CM-MAC-Adresse bereits vollständig aus Ihrem Kabelvertrag (Vodafone/PŸUR) ausgetragen wurde und das Original-Netzteil dabei ist?`
+      : `Hi, I am interested in your ${model} (Art.-Nr. ${art.artNo}). Could you please confirm that the CM-MAC has already been deregistered from your previous cable ISP contract, and that the original power supply is included?`;
+  }
+  if (isFiber) {
+    return isDe
+      ? `Hallo, ich interessiere mich für die ${model} (Art.-Nr. ${art.artNo}). Sind die originalen FRITZ!SFP-Module (AON/GPON) sowie das Netzteil dabei und ist das Typenschild (inkl. Modem-ID) vollständig lesbar?`
+      : `Hi, I am interested in the ${model} (Art.-Nr. ${art.artNo}). Are the original FRITZ!SFP fiber modules (AON/GPON) and power supply included, and is the Modem-ID on the bottom sticker clearly readable?`;
+  }
+  return isDe
+    ? `Hallo, ich habe Interesse an dem Gerät (${model}, Art.-Nr. ${art.artNo}). Ist das originale 12V-Netzteil dabei und funktioniert das Gerät technisch einwandfrei (inkl. WLAN & LAN-Ports)?`
+    : `Hi, I am interested in this ${model} (Art.-Nr. ${art.artNo}). Is the original 12V AVM power supply included, and do all LAN ports and Wi-Fi bands work without issues?`;
+}
+
 // Live Network Probe via API / Client Fetch
 async function runLiveProbe(ip) {
   const resultDiv = document.getElementById("probeResult");
@@ -1102,6 +1299,23 @@ function renderLiveProbeSuccess(data, ip, container) {
 }
 
 function renderLiveProbeError(errMsg, ip, container) {
+  const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
+  const psCmd = `irm http://${ip}/jason_boxinfo.xml`;
+  const httpsBox = isHttps ? `
+    <div class="mt-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-amber-200 dark:border-amber-800/70 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+      <p class="font-bold text-indigo-600 dark:text-indigo-400">🔒 ${escapeHtml(t("httpsNoticeTitle"))}</p>
+      <p>${escapeHtml(t("httpsNoticeDesc"))}</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a href="http://${escapeHtml(ip)}/jason_boxinfo.xml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold inline-flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(t("openDirectXml"))}
+        </a>
+        <button onclick="copyTextWithFeedback('${escapeHtml(psCmd)}', this)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono font-semibold transition">
+          📋 ${escapeHtml(t("copyPsCmd"))}
+        </button>
+      </div>
+    </div>
+  ` : "";
+
   container.innerHTML = `
     <div class="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-800 dark:text-amber-200 text-sm">
       <p class="font-semibold flex items-center gap-2">
@@ -1110,11 +1324,22 @@ function renderLiveProbeError(errMsg, ip, container) {
       <p class="mt-1 text-xs text-amber-700 dark:text-amber-300">
         ${escapeHtml(errMsg)}
       </p>
+      ${httpsBox}
       <div class="mt-3 pt-3 border-t border-amber-200 dark:border-amber-800 text-xs">
         <strong>${escapeHtml(t("fieldTip"))}</strong> ${escapeHtml(t("liveFailTip"))}
       </div>
     </div>
   `;
+}
+
+// Jump from catalog row directly into Universal Checker
+function inspectFromCatalog(artNo) {
+  const searchInput = document.getElementById("universalInput");
+  switchToTab("tab-check");
+  if (searchInput) {
+    searchInput.value = artNo;
+  }
+  performCheck(artNo);
 }
 
 // Render Database Explorer Table
@@ -1131,10 +1356,13 @@ function renderDatabaseTable() {
 
   FRITZBOX_DATABASE.forEach(item => {
     if (cat !== "all") {
-      if (cat === "cable" && !item.category.toLowerCase().includes("cable")) return;
-      if (cat === "dsl" && !item.category.toLowerCase().includes("dsl")) return;
-      if (cat === "fiber" && !item.category.toLowerCase().includes("fiber")) return;
-      if (cat === "mobile" && !item.category.toLowerCase().includes("mobile") && !item.category.toLowerCase().includes("lte")) return;
+      const cLower = item.category.toLowerCase();
+      if (cat === "cable" && !cLower.includes("cable")) return;
+      if (cat === "dsl" && !cLower.includes("dsl")) return;
+      if (cat === "fiber" && !cLower.includes("fiber")) return;
+      if (cat === "wan" && !cLower.includes("wan")) return;
+      if (cat === "repeater" && !cLower.includes("repeater")) return;
+      if (cat === "mobile" && !cLower.includes("mobile") && !cLower.includes("lte")) return;
     }
 
     if (query) {
@@ -1154,12 +1382,12 @@ function renderDatabaseTable() {
       const artDetails = currentLang === 'de' ? (art.details_de || art.details) : art.details;
 
       rowsHtml += `
-        <tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+        <tr onclick="inspectFromCatalog('${escapeHtml(art.artNo)}')" class="border-b border-slate-100 dark:border-slate-800 hover:bg-indigo-50/50 dark:hover:bg-slate-800/70 transition cursor-pointer" title="${escapeHtml(t("dbClickHint"))}">
           <td class="p-3 font-semibold text-slate-900 dark:text-white">
             ${escapeHtml(item.model)}
             <span class="block text-xs font-normal text-slate-400">${escapeHtml(item.category)}</span>
           </td>
-          <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">
+          <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
             ${escapeHtml(art.artNo)}
           </td>
           <td class="p-3">

@@ -4,6 +4,38 @@
 const FRITZBOX_DATABASE = [
   // ==================== CABLE MODELS ====================
   {
+    model: "FRITZ!Box 6670 Cable",
+    category: "Cable (DOCSIS 3.1 / Wi-Fi 7)",
+    description: "Modern DOCSIS 3.1 cable router with Wi-Fi 7 (2x2), Zigbee smart home, and 2.5 GbE port.",
+    articleNumbers: [
+      {
+        artNo: "2000 3047",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Official unbranded retail edition. Full Routerfreiheit compatibility on Vodafone, PŸUR, O2 Cable, etc.",
+        details_de: "Offizielle deutsche freie Handelsversion. Volle Routerfreiheit bei Vodafone, PŸUR, O2 Kabel usw."
+      },
+      {
+        artNo: "2000 3072",
+        status: "branded",
+        risk: "danger",
+        label: "Vodafone / Provider Rental Box (Leihgerät)",
+        label_de: "Vodafone / Provider Leihgerät (Gesperrt)",
+        provider: "Vodafone / Cable ISP",
+        oem: "kdg",
+        color: "White / Red",
+        details: "ISP-issued rental variant. Cable operators block activation on third-party customer lines.",
+        details_de: "Vom Kabelanbieter ausgegebenes Leihgerät. Aktivierung an fremden Verträgen wird blockiert."
+      }
+    ],
+    tips: "Verify Art.-Nr. 2000 3047 before buying used. Also ensure the seller had the CM-MAC deregistered from their old cable contract.",
+    tips_de: "Vor dem Gebrauchtkauf unbedingt Art.-Nr. 2000 3047 prüfen und die CM-MAC-Abmeldung beim Vorbesitzer bestätigen lassen."
+  },
+  {
     model: "FRITZ!Box 6690 Cable",
     category: "Cable (DOCSIS 3.1)",
     description: "Flagship DOCSIS 3.1 cable router with Wi-Fi 6 (4x4) and 2.5 GbE port.",
@@ -938,6 +970,252 @@ const FRITZBOX_DATABASE = [
         oem: "avm",
         color: "White / Red",
         details: "Revision 3 retail."
+      }
+    ]
+  },
+
+  // ==================== ADDITIONAL DSL MODELS ====================
+  {
+    model: "FRITZ!Box 7580",
+    category: "DSL (Wi-Fi 5 / Vectoring)",
+    description: "Upright VDSL Vectoring router with 4x4 MU-MIMO Wi-Fi 5 and ISDN S0.",
+    articleNumbers: [
+      {
+        artNo: "2000 2761",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Official German retail version. Completely unbranded."
+      },
+      {
+        artNo: "2000 2765",
+        status: "branded",
+        risk: "warning",
+        label: "1&1 BusinessServer / HomeServer",
+        label_de: "1&1 BusinessServer / HomeServer",
+        provider: "1&1",
+        oem: "1und1",
+        color: "Black",
+        details: "1&1 black edition. Works on all German DSL lines (Telekom, Vodafone, O2, 1&1)."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 7560",
+    category: "DSL (Wi-Fi 5 / Vectoring)",
+    description: "Compact VDSL Vectoring router (up to 100 Mbps) with Wi-Fi 5.",
+    articleNumbers: [
+      {
+        artNo: "2000 2775",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Official German retail edition."
+      },
+      {
+        artNo: "2000 2752",
+        status: "branded",
+        risk: "warning",
+        label: "1&1 HomeServer (Branded)",
+        label_de: "1&1 HomeServer (Gebrandet)",
+        provider: "1&1",
+        oem: "1und1",
+        color: "Black",
+        details: "1&1 edition. Fully usable on all DSL providers."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 7412",
+    category: "DSL (Legacy Wi-Fi 4)",
+    description: "1&1 EXCLUSIVE compact VDSL/ADSL router (1x LAN, 2.4 GHz Wi-Fi). Never sold at retail!",
+    articleNumbers: [
+      {
+        artNo: "2000 2698",
+        status: "branded",
+        risk: "warning",
+        label: "1&1 DSL-Modem (Exklusivmodell)",
+        label_de: "1&1 DSL-Modem (Exklusivmodell)",
+        provider: "1&1 (Only!)",
+        oem: "1und1",
+        color: "Black",
+        details: "Built exclusively for 1&1. Works on any DSL line, though it only has one 100 Mbps LAN port. Note: Wi-Fi was disabled on some 1&1 'pure modem' firmware builds until updated."
+      },
+      {
+        artNo: "2000 2759",
+        status: "branded",
+        risk: "warning",
+        label: "1&1 DSL-Modem v2",
+        label_de: "1&1 DSL-Modem v2",
+        provider: "1&1 (Only!)",
+        oem: "1und1",
+        color: "Black",
+        details: "Second hardware batch for 1&1. Works on all DSL lines."
+      }
+    ],
+    tips: "Often sold very cheaply for €10–15. Works on Telekom/O2/Vodafone DSL, but only supports up to 100 Mbps Vectoring (no Supervectoring 250)."
+  },
+
+  // ==================== FIBER + DSL FLAGSHIP ====================
+  {
+    model: "FRITZ!Box 5690 Pro",
+    category: "Fiber & DSL (Wi-Fi 7 Combo)",
+    description: "Flagship tri-band Wi-Fi 7 router with built-in Fiber (AON/GPON) AND Supervectoring DSL + Zigbee.",
+    articleNumbers: [
+      {
+        artNo: "2000 3043",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Official unbranded retail flagship. Includes AON and GPON SFP modules plus DSL modem."
+      }
+    ],
+    tips: "Verify that both AON and GPON SFP modules are included in the box when buying secondhand!"
+  },
+
+  // ==================== WAN / MESH ROUTERS (NO MODEM) ====================
+  {
+    model: "FRITZ!Box 4060",
+    category: "WAN / Mesh Router (No Modem)",
+    description: "Tri-band Wi-Fi 6 WAN router with 2.5 GbE WAN port (for external ONT/Fiber/Cable modems).",
+    articleNumbers: [
+      {
+        artNo: "2000 2931",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Pure WAN router with no built-in DSL/Cable modem — NEVER ISP-locked at the network level!"
+      }
+    ],
+    tips: "Because the 4060 has no cable or DSL modem, it cannot have an ISP modem activation lock. Great choice behind a fiber ONT!"
+  },
+  {
+    model: "FRITZ!Box 4040",
+    category: "WAN / Mesh Router (No Modem)",
+    description: "Compact Gigabit Wi-Fi 5 WAN router for external modems or Mesh AP mode.",
+    articleNumbers: [
+      {
+        artNo: "2000 2763",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Pure WAN router with no built-in modem. Works with any ISP modem or fiber ONT."
+      }
+    ]
+  },
+
+  // ==================== FRITZ!REPEATER (MESH) ====================
+  {
+    model: "FRITZ!Repeater 6000",
+    category: "Repeater (Wi-Fi 6 Tri-Band Mesh)",
+    description: "Flagship tri-band Wi-Fi 6 Mesh repeater with 2.5 GbE + 1 GbE LAN ports.",
+    articleNumbers: [
+      {
+        artNo: "2000 2908",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater. Works with any FRITZ!Box or third-party router."
+      },
+      {
+        artNo: "2000 2953",
+        status: "retail",
+        label: "International Retail",
+        label_de: "Freie Handelsware (International)",
+        provider: "AVM International Retail",
+        oem: "avme",
+        color: "White / Red",
+        details: "International retail edition."
+      }
+    ],
+    tips: "FRITZ!Repeaters do not have modems and are NEVER activation-locked by ISPs."
+  },
+  {
+    model: "FRITZ!Repeater 3000 AX",
+    category: "Repeater (Wi-Fi 6 Tri-Band Mesh)",
+    description: "Tri-band Wi-Fi 6 Mesh repeater with 2x Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2988",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
+      },
+      {
+        artNo: "2000 2991",
+        status: "retail",
+        label: "International Retail",
+        label_de: "Freie Handelsware (International)",
+        provider: "AVM International Retail",
+        oem: "avme",
+        color: "White / Red",
+        details: "International retail edition."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Repeater 2400",
+    category: "Repeater (Wi-Fi 5 Dual-Band Mesh)",
+    description: "Wall-plug Wi-Fi 5 Mesh repeater (4x4) with Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2887",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
+      },
+      {
+        artNo: "2000 2855",
+        status: "retail",
+        label: "Retail / Twin-Pack Variant",
+        label_de: "Freie Handelsware (Variante)",
+        provider: "AVM Retail",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Repeater 1200 AX",
+    category: "Repeater (Wi-Fi 6 Dual-Band Mesh)",
+    description: "Compact wall-plug Wi-Fi 6 Mesh repeater with Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2974",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
       }
     ]
   }
