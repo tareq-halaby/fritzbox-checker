@@ -535,19 +535,23 @@ function updateStaticTranslations() {
     }
   });
 
-  // Sync language selector (dropdown or buttons)
-  const langSelect = document.getElementById("langSelect");
-  if (langSelect) {
-    langSelect.value = currentLang;
-  }
-  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
-    const isCurrent = btn.getAttribute("data-lang-btn") === currentLang;
+  // Sync language dropdown button & options
+  const flagSvgs = {
+    en: `<svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukCur"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukCur)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>`,
+    de: `<svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>`,
+    ar: `<svg class="w-4 h-3 rounded-[2px] shrink-0" viewBox="0 0 6 4" aria-hidden="true"><rect width="6" height="4" fill="#006C35"/><rect x="1.5" y="1.4" width="3" height="0.45" rx="0.2" fill="#fff"/><rect x="1.8" y="2.3" width="2.4" height="0.25" rx="0.1" fill="#fff"/></svg>`
+  };
+  const currentFlagEl = document.getElementById("langCurrentFlag");
+  const currentCodeEl = document.getElementById("langCurrentCode");
+  if (currentFlagEl) currentFlagEl.innerHTML = flagSvgs[currentLang] || flagSvgs.en;
+  if (currentCodeEl) currentCodeEl.textContent = currentLang.toUpperCase();
+
+  document.querySelectorAll("[data-lang-option]").forEach(opt => {
+    const isCurrent = opt.getAttribute("data-lang-option") === currentLang;
     if (isCurrent) {
-      btn.classList.add("bg-indigo-600", "text-white");
-      btn.classList.remove("text-slate-600", "dark:text-slate-300");
+      opt.classList.add("bg-indigo-50", "dark:bg-indigo-950/60", "text-indigo-600", "dark:text-indigo-400");
     } else {
-      btn.classList.remove("bg-indigo-600", "text-white");
-      btn.classList.add("text-slate-600", "dark:text-slate-300");
+      opt.classList.remove("bg-indigo-50", "dark:bg-indigo-950/60", "text-indigo-600", "dark:text-indigo-400");
     }
   });
 }
@@ -831,16 +835,48 @@ function initUI() {
   const tabContents = document.querySelectorAll(".tab-content");
   const langToggleBtn = document.getElementById("langToggle");
 
-  // Language switcher (3-way buttons + optional select)
-  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setLanguage(btn.getAttribute("data-lang-btn"));
+  // Language dropdown menu
+  const langBtn = document.getElementById("langDropdownBtn");
+  const langMenu = document.getElementById("langDropdownMenu");
+  const langChevron = document.getElementById("langChevron");
+  const langWrapper = document.getElementById("langDropdownWrapper");
+
+  const closeLangMenu = () => {
+    if (langMenu) langMenu.classList.add("hidden");
+    if (langBtn) langBtn.setAttribute("aria-expanded", "false");
+    if (langChevron) langChevron.classList.remove("rotate-180");
+  };
+
+  if (langBtn && langMenu) {
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = langMenu.classList.contains("hidden");
+      if (isHidden) {
+        langMenu.classList.remove("hidden");
+        langBtn.setAttribute("aria-expanded", "true");
+        if (langChevron) langChevron.classList.add("rotate-180");
+      } else {
+        closeLangMenu();
+      }
     });
-  });
-  const langSelect = document.getElementById("langSelect");
-  if (langSelect) {
-    langSelect.addEventListener("change", () => {
-      setLanguage(langSelect.value);
+
+    document.querySelectorAll("[data-lang-option]").forEach(opt => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const chosen = opt.getAttribute("data-lang-option");
+        closeLangMenu();
+        setLanguage(chosen);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (langWrapper && !langWrapper.contains(e.target)) {
+        closeLangMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLangMenu();
     });
   }
 
