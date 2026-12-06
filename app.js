@@ -1557,12 +1557,17 @@ async function runLiveProbe(ip) {
 function renderLiveProbeSuccess(data, ip, container) {
   const isRetail = data.oem === "avm";
   const badgeClass = isRetail
-    ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30"
-    : "bg-red-500/10 text-red-600 border-red-500/30";
+    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+    : "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30";
+  const serialDecoded = data.serial ? decodeSerialNumber(data.serial) : null;
+  const serialExtra = serialDecoded && serialDecoded.valid
+    ? `<span class="block text-[11px] font-normal text-slate-400 mt-0.5">${serialDecoded.year} • CW ${serialDecoded.calendarWeek}</span>`
+    : "";
 
+  container.classList.remove("hidden");
   container.innerHTML = `
-    <div class="p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm">
-      <div class="flex items-center justify-between mb-4">
+    <div class="p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm animate-fadeIn">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
             ${isRetail ? escapeHtml(t("liveUnbranded")) : `${escapeHtml(t("liveBranded"))} ${escapeHtml(data.oem)})`}
@@ -1589,7 +1594,7 @@ function renderLiveProbeSuccess(data, ip, container) {
         </div>
         <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
           <span class="text-slate-400 block">${escapeHtml(t("liveSerial"))}</span>
-          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.serial || "-")}</span>
+          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.serial || "-")}${serialExtra}</span>
         </div>
       </div>
 
@@ -1601,19 +1606,80 @@ function renderLiveProbeSuccess(data, ip, container) {
   `;
 }
 
+// Parse pasted jason_boxinfo.xml or PowerShell .BoxInfo output
+function parseBoxInfoText(rawText) {
+  if (!rawText || !rawText.trim()) return null;
+  const extract = (tag) => {
+    const xmlMatch = rawText.match(new RegExp(`<[^>]*:?${tag}>\\s*([^<]*)\\s*</[^>]*:?${tag}>`, "i"));
+    if (xmlMatch) return xmlMatch[1].trim();
+    const psMatch = rawText.match(new RegExp(`^\\s*${tag}\\s*:\\s*(.+)$`, "im"));
+    if (psMatch) return psMatch[1].trim();
+    return "";
+  };
+
+  const oem = extract("OEM").toLowerCase();
+  const name = extract("Name");
+  const hw = extract("HW");
+  const version = extract("Version");
+  const serial = extract("Serial");
+
+  if (!oem && !name && !serial) return null;
+
+  const brandingMap = {
+    avm: "Unbranded / Retail (Freie Handelsware)",
+    "1und1": "1&1 Branded (HomeServer)",
+    kdg: "Vodafone / Kabel Deutschland (Leihgerät)",
+    otwo: "O2 Telefónica Branded",
+    lgi: "Unitymedia / Liberty Global",
+    avme: "International / A-CH Retail",
+    ewe: "EWE TEL Branded"
+  };
+
+  return {
+    name: name || "FRITZ!Box",
+    hardwareRevision: hw,
+    firmwareVersion: version,
+    serial: serial,
+    oem: oem || "unknown",
+    brandingLabel: brandingMap[oem] || `Custom / ISP (${oem || "unknown"})`,
+    isRetail: oem === "avm"
+  };
+}
+
+function handlePastedBoxInfo() {
+  const inputEl = document.getElementById("liveXmlInput");
+  const resultDiv = document.getElementById("probeResult");
+  const ip = document.getElementById("probeIp")?.value || "192.168.178.1";
+  if (!inputEl || !resultDiv) return;
+  const parsed = parseBoxInfoText(inputEl.value);
+  if (parsed) {
+    renderLiveProbeSuccess(parsed, ip, resultDiv);
+  }
+}
+
 function renderLiveProbeError(errMsg, ip, container) {
   const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
-  const psCmd = `irm http://${ip}/jason_boxinfo.xml`;
+  const psCmd = `(irm http://${ip}/jason_boxinfo.xml).BoxInfo`;
+  const directUrl = `http://${ip}/jason_boxinfo.xml`;
   const httpsBox = isHttps ? `
-    <div class="mt-3 p-3 bg-white dark:bg-slate-900 rounded-xl border border-amber-200 dark:border-amber-800/70 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+    <div class="mt-3 p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-amber-200 dark:border-amber-800/70 space-y-3 text-xs text-slate-700 dark:text-slate-300">
       <p class="font-bold text-indigo-600 dark:text-indigo-400">🔒 ${escapeHtml(t("httpsNoticeTitle"))}</p>
       <p>${escapeHtml(t("httpsNoticeDesc"))}</p>
-      <div class="flex flex-wrap gap-2 pt-1">
-        <a href="http://${escapeHtml(ip)}/jason_boxinfo.xml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold inline-flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(t("openDirectXml"))}
+      <div class="flex flex-wrap gap-2">
+        <a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold inline-flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(directUrl)}
         </a>
-        <button onclick="copyTextWithFeedback('${escapeHtml(psCmd)}', this)" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono font-semibold transition">
+        <button type="button" onclick="copyTextWithFeedback('${escapeHtml(psCmd)}', this)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono font-semibold transition">
           📋 ${escapeHtml(t("copyPsCmd"))}
+        </button>
+      </div>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <label for="liveXmlInput" class="block font-semibold text-slate-700 dark:text-slate-200">
+          Or paste the XML / PowerShell output here to decode it:
+        </label>
+        <textarea id="liveXmlInput" rows="3" placeholder="<j:BoxInfo> ... <j:OEM>avm</j:OEM> ... or PowerShell .BoxInfo output" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+        <button type="button" onclick="handlePastedBoxInfo()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+          ✅ Parse &amp; Check XML / Output
         </button>
       </div>
     </div>
