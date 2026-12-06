@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRITZ!Box Branding & Hardware Checker</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            avm: {
+              red: '#e2001a',
+              blue: '#004b93'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    .sticker-tag {
+      transition: all 0.2s ease;
+    }
+    .sticker-tag:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-rose-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md">
+          FB
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg tracking-tight flex items-center gap-2">
+            FRITZ!Box <span class="text-indigo-600 dark:text-indigo-400" data-i18n="title">Branding Checker</span>
+          </h1>
+          <p class="text-xs text-slate-400 font-medium" data-i18n="subtitle">Secondhand Buyer Protection & Hardware Inspector</p>
+        </div>
+      </div>
+
+      <!-- Controls: Language Switcher & Dark/Light Theme -->
+      <div class="flex items-center gap-2">
+        <button id="langToggle" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition" title="Switch language">
+          🇬🇧 EN
+        </button>
+
+        <button id="themeToggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+          <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <div class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4">
+      <nav class="flex space-x-6 overflow-x-auto text-sm font-semibold">
+        <button data-tab="tab-check" class="nav-tab active py-4 border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span data-i18n="tabCheck">Universal Checker (Pre-Buy)</span>
+        </button>
+        <button data-tab="tab-live" class="nav-tab py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-network-wired"></i>
+          <span data-i18n="tabLive">Live Network Check</span>
+        </button>
+        <button data-tab="tab-db" class="nav-tab py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-table-list"></i>
+          <span data-i18n="tabDb">Model & Article Catalog</span>
+        </button>
+        <button data-tab="tab-guide" class="nav-tab py-4 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="tabGuide">Buyer's Guide</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Content Container -->
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+
+    <!-- ==================== TAB 1: UNIVERSAL CHECKER ==================== -->
+    <div id="tab-check" class="tab-content space-y-8">
+      
+      <!-- Hero Banner / Instructions -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-900 text-white relative overflow-hidden shadow-xl border border-indigo-500/20">
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="tagline">Protection against blocked ISP rental routers on eBay & secondhand markets</span>
+          </div>
+          <h2 class="text-3xl font-black tracking-tight text-white sm:text-4xl" data-i18n="heroHeading">
+            Check Before Buying: Unbranded or ISP-Locked?
+          </h2>
+          <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="heroText">
+            Enter the <strong>Article Number (e.g. 2000 2910, 2000 2913)</strong>, <strong>Serial Number</strong>, <strong>MAC address</strong>, or model name. Instantly verify if a device is free retail hardware or a blocked ISP rental unit (Vodafone, PŸUR, 1&1, etc.).
+          </p>
+        </div>
+        <div class="absolute -right-8 -bottom-10 opacity-10 text-9xl font-black select-none pointer-events-none">
+          AVM
+        </div>
+      </div>
+
+      <!-- Universal Search Box -->
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <label for="universalInput" class="block text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="inputLabel">
+          Enter Article Number, Serial Number, MAC, or full label text:
+        </label>
+        
+        <div class="relative flex items-center">
+          <input 
+            type="text" 
+            id="universalInput"
+            data-i18n-placeholder="inputPlaceholder"
+            placeholder="e.g. 2000 2910, 2000 2913, 2000 2827, N514.654..., or model like 6660"
+            class="w-full pl-12 pr-28 py-4 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white font-mono text-base focus:ring-2 focus:ring-indigo-500 focus:outline-none transition shadow-inner"
+          />
+          <div class="absolute left-4 text-slate-400">
+            <i class="fa-solid fa-barcode text-lg"></i>
+          </div>
+          <div class="absolute right-3 flex items-center gap-1">
+            <button id="clearBtn" class="px-2.5 py-1.5 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Clear input">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button id="checkBtn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span data-i18n="checkBtn">Check</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Sample Presets -->
+        <div class="pt-2">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2" data-i18n="quickExamples">Quick Test Samples:</span>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold sticker-tag" data-val="2000 2910">
+              ✅ 6660 Retail (2000 2910)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold sticker-tag" data-val="2000 2913">
+              ⚠️ 6660 PŸUR / Int. (2000 2913)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-red-500/30 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-semibold sticker-tag" data-val="2000 2827">
+              ⛔ 6591 Vodafone Rental (2000 2827)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-red-500/30 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-semibold sticker-tag" data-val="2000 2657">
+              ⛔ 6490 KDG Rental (2000 2657)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 font-semibold sticker-tag" data-val="2000 2808">
+              ⚠️ 7590 1&1 HomeServer (2000 2808)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-purple-500/30 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 font-semibold sticker-tag" data-val="2000 2883">
+              ⭐ 7520 1&1 Exclusive (2000 2883)
+            </button>
+            <button class="sample-pill px-3 py-1.5 rounded-lg border border-indigo-500/30 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-semibold sticker-tag" data-val="N514.654.00.123.456">
+              📅 Serial (N514 = CW51 2021)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Results Container (filled dynamically) -->
+      <div id="resultsContainer" class="hidden"></div>
+
+      <!-- Sticker Visualizer Card -->
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-tag text-indigo-600 dark:text-indigo-400"></i>
+          <span data-i18n="stickerTitle">Orientation Guide: Where to find details on the FRITZ!Box label</span>
+        </h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6" data-i18n="stickerSubtitle">
+          On the bottom or rear sticker of every FRITZ!Box, you will find:
+        </p>
+
+        <!-- Simulated Label Graphic -->
+        <div class="max-w-2xl mx-auto p-6 bg-slate-100 dark:bg-slate-900/90 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 font-mono text-xs sm:text-sm space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-slate-300 dark:border-slate-800">
+            <span class="font-bold text-base text-slate-900 dark:text-white">AVM FRITZ!Box 6660 Cable</span>
+            <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400" data-i18n="stickerSimulation">Sticker Simulation</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 flex items-center justify-between">
+              <div>
+                <span class="text-slate-400 text-xs block" data-i18n="stickerArtLabel">Article Number (Art.-Nr.)</span>
+                <span class="font-bold text-indigo-600 dark:text-indigo-400 text-sm">2000 2910</span>
+              </div>
+              <span class="text-xs bg-indigo-200 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 px-2 py-1 rounded font-sans font-semibold" data-i18n="stickerArtTip">
+                ← Primary Priority: Distinguishes Retail vs. ISP Rental!
+              </span>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between">
+              <div>
+                <span class="text-slate-400 text-xs block" data-i18n="stickerSerLabel">Serial Number (Serial)</span>
+                <span class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">N514.654.00.123.456</span>
+              </div>
+              <span class="text-xs bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 px-2 py-1 rounded font-sans font-semibold" data-i18n="stickerSerTip">
+                ← Decodes manufacturing date & 5-year AVM warranty
+              </span>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800 flex items-center justify-between">
+              <div>
+                <span class="text-slate-400 text-xs block" data-i18n="stickerMacLabel">CM-MAC / MAC Address</span>
+                <span class="font-bold text-purple-600 dark:text-purple-400 text-sm">34:81:C4:12:34:56</span>
+              </div>
+              <span class="text-xs bg-purple-200 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-2 py-1 rounded font-sans font-semibold" data-i18n="stickerMacTip">
+                ← Required by cable ISPs for contract activation
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 2: LIVE NETWORK PROBE ==================== -->
+    <div id="tab-live" class="tab-content hidden space-y-8">
+      
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xl shrink-0">
+            <i class="fa-solid fa-satellite-dish"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white" data-i18n="liveHeading">Live Network Probe (LAN / Wi-Fi)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="liveSubheading">
+              Connected to a FRITZ!Box via Wi-Fi or LAN cable? Query its internal OEM branding (e.g. avm, 1und1, kdg) and firmware live.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative w-full sm:w-80">
+            <input 
+              type="text" 
+              id="probeIp" 
+              value="192.168.178.1"
+              placeholder="192.168.178.1 or fritz.box"
+              class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            />
+            <div class="absolute left-3.5 top-3.5 text-slate-400 text-sm">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+          </div>
+          <button id="probeBtn" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play"></i>
+            <span data-i18n="liveBtn">Probe FRITZ!Box Now</span>
+          </button>
+        </div>
+
+        <div id="probeResult" class="mt-4 hidden"></div>
+      </div>
+
+      <!-- EVA Bootloader Method (Port 21) -->
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">⚡</span>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="evaTitle">Expert Method: EVA Bootloader / ADAM2 FTP Check</h3>
+            <p class="text-xs text-slate-400" data-i18n="evaSubtitle">The foolproof hardware bootloader check on Port 21</p>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="evaDesc">
+          During the first 5 to 10 seconds after plugging in power, the FRITZ!Box listens on Port 21 (FTP) in the EVA bootloader. The environment variable firmware_version is stored permanently in flash:
+        </p>
+
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-slate-200 font-mono text-xs overflow-x-auto space-y-2">
+          <div class="text-slate-500"># PowerShell / Command prompt:</div>
+          <div class="text-emerald-400 select-all">
+            ftp 192.168.178.1
+          </div>
+          <div class="text-slate-500"># User: adam2 | Password: adam2</div>
+          <div class="text-amber-400 select-all">
+            quote GETENV firmware_version
+          </div>
+          <div class="text-slate-400">
+            Output:<br>
+            • <span class="text-emerald-400 font-bold">firmware_version avm</span> = 100% pure unbranded retail device<br>
+            • <span class="text-amber-400 font-bold">firmware_version 1und1</span> = 1&1 Edition<br>
+            • <span class="text-red-400 font-bold">firmware_version kdg</span> = Vodafone / Kabel Deutschland Rental Device
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 3: DATABASE EXPLORER ==================== -->
+    <div id="tab-db" class="tab-content hidden space-y-6">
+      
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="dbHeading">Model & Article Number Catalog</h2>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="dbSubheading">Comprehensive directory of all retail and provider variants</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <input 
+            type="text" 
+            id="dbSearchInput" 
+            data-i18n-placeholder="dbSearchPlaceholder"
+            placeholder="Search model or Art.-Nr..."
+            class="px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none w-full sm:w-56"
+          />
+          <select id="dbCategoryFilter" class="px-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option value="all" data-i18n="dbFilterAll">All Categories</option>
+            <option value="cable" data-i18n="dbFilterCable">Cable (DOCSIS)</option>
+            <option value="dsl" data-i18n="dbFilterDsl">DSL / VDSL</option>
+            <option value="fiber" data-i18n="dbFilterFiber">Fiber (Glasfaser)</option>
+            <option value="mobile" data-i18n="dbFilterMobile">Cellular (LTE / 5G)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Database Table -->
+      <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-400 font-bold">
+              <tr>
+                <th class="p-3.5" data-i18n="dbColModel">Model & Category</th>
+                <th class="p-3.5" data-i18n="dbColArtNo">Article Number</th>
+                <th class="p-3.5" data-i18n="dbColStatus">Status</th>
+                <th class="p-3.5" data-i18n="dbColDetails">Provider / Description</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== TAB 4: BUYER GUIDE & CHECKLIST ==================== -->
+    <div id="tab-guide" class="tab-content hidden space-y-6">
+      
+      <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="text-indigo-600 dark:text-indigo-400">🛡️</span>
+            <span data-i18n="guideHeading">Secondhand Buyer's Checklist</span>
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="guideSubheading">
+            Ask the seller these 4 essential questions before sending any money on eBay or Kleinanzeigen:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold mb-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xs">1</span>
+              <span data-i18n="guideQ1Title">1. Demand a sharp photo of the sticker</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="guideQ1Text">
+              Ask the seller for a clear photo of the white sticker on the bottom. Check the Article Number (Art.-Nr.) in this tool. If the seller refuses or hides the label, do NOT buy!
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold mb-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xs">2</span>
+              <span data-i18n="guideQ2Title">2. Cable Routers: Demand CM-MAC deregistration proof</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="guideQ2Text">
+              For Cable boxes (6690, 6660, 6591, 6490): Even if it is a retail number (e.g. 2000 2910), the CM-MAC must be removed from the previous owner's ISP account. Ask: 'Has this router been officially released from your contract?'
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold mb-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xs">3</span>
+              <span data-i18n="guideQ3Title">3. Verify the Original Power Supply</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="guideQ3Text">
+              Powerful routers like the 7590, 6660, or 6690 require 12V with 2.5A to 3.5A. Cheap replacement 1A adapters cause mysterious DSL line drops, reboots, and USB drive failures.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold mb-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xs">4</span>
+              <span data-i18n="guideQ4Title">4. Check 5-Year Warranty & Age</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="guideQ4Text">
+              Decode the serial number above. If the router is younger than 5 years and the seller includes the invoice, AVM will replace it under warranty if defects arise.
+            </p>
+          </div>
+        </div>
+
+        <!-- Law explanation -->
+        <div class="p-5 bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800 rounded-2xl text-xs space-y-2">
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300" data-i18n="guideLawTitle">
+            ⚖️ Background: The German Router Freedom Law (§ 73 TKG)
+          </h4>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="guideLawText">
+            Since August 1, 2016, consumers in Germany have the legal right to use their own router. However, this applies ONLY to equipment sold as retail commercial hardware. ISP rental units remain the property of the provider, and providers legitimately block unreturned devices from activating on other lines.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        FRITZ!Box Hardware & Branding Checker • Offline-ready • Zero data tracking
+      </div>
+      <div>
+        Updated: 2026 • Independent community tool, not affiliated with AVM GmbH
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Theme toggler
+    const themeToggleBtn = document.getElementById('themeToggle');
+    themeToggleBtn?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

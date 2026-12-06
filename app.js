@@ -1,0 +1,1210 @@
+/**
+ * FRITZ!Box Brand & Hardware Checker - Core Application Logic
+ * Supports English (Default) and German with dynamic language switching.
+ */
+
+// ==================== INTERNATIONALIZATION (i18n) ====================
+let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem('fb_checker_lang')) || 'en';
+
+const I18N = {
+  en: {
+    // Header & Meta
+    title: "FRITZ!Box Branding Checker",
+    subtitle: "Secondhand Buyer Protection & Hardware Inspector",
+    tagline: "Protection against blocked ISP rental routers on eBay & secondhand markets",
+    heroHeading: "Check Before Buying: Unbranded or ISP-Locked?",
+    heroText: "Enter the <strong>Article Number (e.g. 2000 2910, 2000 2913)</strong>, <strong>Serial Number</strong>, <strong>MAC address</strong>, or model name. Instantly verify if a device is free retail hardware or a blocked ISP rental unit (Vodafone, PŸUR, 1&1, etc.).",
+    
+    // Tabs
+    tabCheck: "Universal Checker (Pre-Buy)",
+    tabLive: "Live Network Check",
+    tabDb: "Model & Article Catalog",
+    tabGuide: "Buyer's Guide",
+
+    // Search bar
+    inputLabel: "Enter Article Number, Serial Number, MAC, or full label text:",
+    inputPlaceholder: "e.g. 2000 2910, 2000 2913, 2000 2827, N514.654..., or model like 6660",
+    checkBtn: "Check",
+    clearBtn: "Clear",
+    quickExamples: "Quick Test Samples:",
+
+    // Sample pill labels
+    sample6660Retail: "✅ 6660 Retail (2000 2910)",
+    sample6660Pyur: "⚠️ 6660 PŸUR / Int. (2000 2913)",
+    sample6591Voda: "⛔ 6591 Vodafone Rental (2000 2827)",
+    sample6490Kdg: "⛔ 6490 KDG Rental (2000 2657)",
+    sample75901und1: "⚠️ 7590 1&1 HomeServer (2000 2808)",
+    sample7520Exclusive: "⭐ 7520 1&1 Exclusive (2000 2883)",
+    sampleSerial: "📅 Serial Number (N514...)",
+
+    // Sticker orientation guide
+    stickerTitle: "Orientation Guide: Where to find details on the FRITZ!Box label",
+    stickerSubtitle: "On the bottom or rear sticker of every FRITZ!Box, you will find:",
+    stickerSimulation: "Sticker Simulation",
+    stickerArtLabel: "Article Number (Art.-Nr.)",
+    stickerArtTip: "← Primary Priority: Distinguishes Retail vs. ISP Rental!",
+    stickerSerLabel: "Serial Number (Serial)",
+    stickerSerTip: "← Decodes manufacturing date & 5-year AVM warranty",
+    stickerMacLabel: "CM-MAC / MAC Address",
+    stickerMacTip: "← Required by cable ISPs for contract activation",
+
+    // Status Badges
+    badgeRetail: "✅ FREE RETAIL / UNBRANDED (FREIE HANDELSWARE)",
+    badgeDanger: "⛔ WARNING: ISP RENTAL DEVICE (BRANDED / BLOCKED)",
+    badgeWarning: "⚠️ ISP BRANDED (e.g. 1&1 HomeServer / O2 / PŸUR)",
+    badgeInternational: "🌐 INTERNATIONAL / REGIONAL EDITION",
+    badgeHeuristic: "ℹ️ AVM ARTICLE NUMBER DETECTED (ESTIMATED)",
+
+    // Result texts
+    testedArtNo: "Checked Art.-Nr.",
+    alertRetailTitle: "Safe for Secondhand Purchase – Full Router Freedom!",
+    alertRetailDesc: "This device is an official unbranded AVM retail edition. It has no provider restrictions, receives firmware updates directly from AVM, and can be activated on any compatible internet provider.",
+    alertDangerTitle: "HIGH RISK: ISP RENTAL / LEASED UNIT (Cable Activation Block)",
+    alertDangerDesc: "This device belongs to a cable operator's rental inventory (e.g. Vodafone / Unitymedia). In Germany and most cable networks, operators will strictly REFUSE activation on a new customer contract. Do NOT buy this unit for use as a cable modem!",
+    alertWarningTitle: "ISP-Distributed / International Edition",
+    alertWarningDesc: "This unit was distributed via an internet service provider or international channel. For DSL, it works across all carriers. For Cable (e.g. PŸUR 2000 2913), verify that the previous owner had the CM-MAC properly released from their contract before purchasing.",
+    
+    // Result cards fields
+    fieldEdition: "Edition / Distribution",
+    fieldOem: "OEM Firmware Identifier",
+    fieldProvider: "Provider / Sales Channel",
+    fieldColor: "Housing Color",
+    fieldDetails: "Details & Assessment:",
+    fieldTip: "Buyer Tip:",
+
+    // Serial decoder
+    serialHeading: "Serial Number & Production Date Decoded",
+    warrantyActive: "🛡️ 5-Year AVM Warranty Active",
+    warrantyExpired: "Warranty Period Expired",
+    prodYear: "Production Year",
+    calWeek: "Calendar Week",
+    dayOfWeek: "Day of Week",
+    estDate: "Approx. Production Date",
+    routerFreedomLaw: "Router Freedom Law Cutoff (01.08.2016):",
+    preRouterFreedom: "⚠️ Manufactured before August 1, 2016. If this is a cable router, it is virtually certain to be an old locked rental device that cannot be activated.",
+    postRouterFreedom: "✅ Manufactured after the Router Freedom law came into effect (01.08.2016). Eligible for free activation if it is a retail article number.",
+
+    // MAC analyzer
+    macHeading: "MAC Address & Manufacturer Authenticity",
+    macVerified: "✅ Genuine AVM Hardware (OUI Verified)",
+    macUnknown: "⚠️ Unknown OUI Prefix",
+    macVendor: "Manufacturer / Vendor",
+    macAssignment: "OUI Assignment",
+    macNoteCable: "Important for Cable Routers (CM-MAC): Cable providers always require the Cable Modem MAC (CM-MAC) for activation, not the LAN-MAC or WAN-MAC. Always check the exact label printout!",
+
+    // Live Network Probe
+    liveHeading: "Live Network Probe (LAN / Wi-Fi)",
+    liveSubheading: "Connected to a FRITZ!Box via Wi-Fi or LAN cable? Query its internal OEM branding (e.g. avm, 1und1, kdg) and firmware live.",
+    liveBtn: "Probe FRITZ!Box Now",
+    liveChecking: "Probing FRITZ!Box at",
+    liveUnbranded: "✅ 100% UNBRANDED (avm)",
+    liveBranded: "⚠️ BRANDED (OEM:",
+    liveOemLabel: "OEM Branding",
+    liveFritzOs: "FRITZ!OS Version",
+    liveHwRev: "Hardware Revision",
+    liveSerial: "Serial Number",
+    liveFail: "FRITZ!Box not reachable at",
+    liveFailTip: "Tip: If you are not connected to the router or have not bought it yet, use the Article Number Checker above with the seller's sticker photo!",
+    evaTitle: "Expert Method: EVA Bootloader / ADAM2 FTP Check",
+    evaSubtitle: "The foolproof hardware bootloader check on Port 21",
+    evaDesc: "During the first 5 to 10 seconds after plugging in power, the FRITZ!Box listens on Port 21 (FTP) in the EVA bootloader. The environment variable firmware_version is stored permanently in flash:",
+
+    // Database tab
+    dbHeading: "Model & Article Number Catalog",
+    dbSubheading: "Comprehensive directory of all retail and provider variants",
+    dbSearchPlaceholder: "Search model or Art.-Nr...",
+    dbFilterAll: "All Categories",
+    dbFilterCable: "Cable (DOCSIS)",
+    dbFilterDsl: "DSL / VDSL",
+    dbFilterFiber: "Fiber (Glasfaser)",
+    dbFilterMobile: "Cellular (LTE / 5G)",
+    dbColModel: "Model & Category",
+    dbColArtNo: "Article Number",
+    dbColStatus: "Status",
+    dbColDetails: "Provider / Description",
+    dbNoMatches: "No matching models or article numbers found.",
+
+    // Buyer guide tab
+    guideHeading: "Secondhand Buyer's Checklist",
+    guideSubheading: "Ask the seller these 4 essential questions before sending any money on eBay or Kleinanzeigen:",
+    guideQ1Title: "1. Demand a sharp photo of the sticker",
+    guideQ1Text: "Ask the seller for a clear photo of the white sticker on the bottom. Check the Article Number (Art.-Nr.) in this tool. If the seller refuses or hides the label, do NOT buy!",
+    guideQ2Title: "2. Cable Routers: Demand CM-MAC deregistration proof",
+    guideQ2Text: "For Cable boxes (6690, 6660, 6591, 6490): Even if it is a retail number (e.g. 2000 2910), the CM-MAC must be removed from the previous owner's ISP account. Ask: 'Has this router been officially released from your contract?'",
+    guideQ3Title: "3. Verify the Original Power Supply",
+    guideQ3Text: "Powerful routers like the 7590, 6660, or 6690 require 12V with 2.5A to 3.5A. Cheap replacement 1A adapters cause mysterious DSL line drops, reboots, and USB drive failures.",
+    guideQ4Title: "4. Check 5-Year Warranty & Age",
+    guideQ4Text: "Decode the serial number above. If the router is younger than 5 years and the seller includes the invoice, AVM will replace it under warranty if defects arise.",
+    guideLawTitle: "Background: The German Router Freedom Law (§ 73 TKG)",
+    guideLawText: "Since August 1, 2016, consumers in Germany have the legal right to use their own router. However, this applies ONLY to equipment sold as retail commercial hardware. ISP rental units remain the property of the provider, and providers legitimately block unreturned devices from activating on other lines.",
+
+    // General
+    noInputTitle: "No input provided",
+    noInputDesc: "Please enter an Article Number (e.g. 2000 2910, 2000 2913), a Serial Number (e.g. N514...), or a model name.",
+    notFoundTitle: "No Exact Database Match",
+    notFoundDesc: "The input could not be found directly in the pre-indexed database.",
+    fallbackArtDetected: "Valid AVM Article Number Detected (2000 Series)"
+  },
+
+  de: {
+    // Header & Meta
+    title: "FRITZ!Box Branding-Checker",
+    subtitle: "Gebrauchtkauf-Schutz & Hardware-Inspektor",
+    tagline: "Schutz vor gesperrten Provider-Leihgeräten auf eBay & Kleinanzeigen",
+    heroHeading: "Vor dem Kauf prüfen: Frei oder Gebrandet?",
+    heroText: "Geben Sie die <strong>Artikel-Nr. (z. B. 2000 2910, 2000 2913)</strong>, <strong>Seriennummer</strong>, <strong>MAC</strong> oder den Modellnamen ein. Der Scanner erkennt sofort, ob es sich um freie Handelsware oder ein gesperrtes Provider-Gerät (Vodafone, PŸUR, 1&1, etc.) handelt.",
+
+    // Tabs
+    tabCheck: "Universal-Prüfer (Pre-Buy)",
+    tabLive: "Live-Netzwerk-Prüfung",
+    tabDb: "Modell- & Artikel-Datenbank",
+    tabGuide: "Gebrauchtkauf-Ratgeber",
+
+    // Search bar
+    inputLabel: "Artikelnummer, Seriennummer, MAC oder Typenschild-Text eingeben:",
+    inputPlaceholder: "z. B. 2000 2910, 2000 2913, 2000 2827, N514.654..., oder Modell wie 6660",
+    checkBtn: "Prüfen",
+    clearBtn: "Leeren",
+    quickExamples: "Schnell-Beispiele zum Testen:",
+
+    // Sample pill labels
+    sample6660Retail: "✅ 6660 Retail (2000 2910)",
+    sample6660Pyur: "⚠️ 6660 PŸUR / Int. (2000 2913)",
+    sample6591Voda: "⛔ 6591 Vodafone Leihbox (2000 2827)",
+    sample6490Kdg: "⛔ 6490 KDG Leihbox (2000 2657)",
+    sample75901und1: "⚠️ 7590 1&1 HomeServer (2000 2808)",
+    sample7520Exclusive: "⭐ 7520 1&1 Exklusiv (2000 2883)",
+    sampleSerial: "📅 Seriennummer (N514...)",
+
+    // Sticker orientation guide
+    stickerTitle: "Orientierungshilfe: Wo stehen die Daten auf dem FRITZ!Box-Aufkleber?",
+    stickerSubtitle: "Auf der Unterseite oder Rückseite jeder FRITZ!Box befindet sich das weiße AVM-Typenschild:",
+    stickerSimulation: "Typenschild-Simulation",
+    stickerArtLabel: "Artikel-Nr. (Art.-Nr.)",
+    stickerArtTip: "← 1. Priorität: Bestimmt Retail vs. Provider!",
+    stickerSerLabel: "Serien-Nr. (Serial)",
+    stickerSerTip: "← Bestimmt Herstellungsdatum & AVM-Garantie",
+    stickerMacLabel: "CM-MAC / MAC-Adresse",
+    stickerMacTip: "← Bei Kabelanbietern für Aktivierung nötig",
+
+    // Status Badges
+    badgeRetail: "✅ FREIE HANDELSWARE (UNBRANDED / RETAIL)",
+    badgeDanger: "⛔ ACHTUNG: PROVIDER-LEIHGERÄT (BRANDED / BLOCKED)",
+    badgeWarning: "⚠️ PROVIDER-BRANDED (z. B. 1&1 HomeServer / O2 / PŸUR)",
+    badgeInternational: "🌐 INTERNATIONALE / REGIONALE EDITION",
+    badgeHeuristic: "ℹ️ AVM ARTIKELNUMMER ERKANNT (SERIEN-SCHÄTZUNG)",
+
+    // Result texts
+    testedArtNo: "Geprüfte Artikel-Nr.",
+    alertRetailTitle: "Sicher für Gebrauchtkauf – Volle Routerfreiheit!",
+    alertRetailDesc: "Dieses Gerät ist ein offizielles freies Handelsmodell von AVM ohne Provider-Einschränkungen. Es erhält Updates direkt von AVM und kann an jedem passenden Anschluss aktiviert werden.",
+    alertDangerTitle: "HOHE GEFAHR BEIM GEBRAUCHTKAUF (Kabel-Aktivierungssperre)",
+    alertDangerDesc: "Dieses Gerät stammt aus dem Mietgeräte-Bestand eines Kabelanbieters (z. B. Vodafone / Unitymedia). In Deutschland lehnen Kabelnetzbetreiber die Aktivierung solcher Geräte auf neuen Kundenverträgen in der Regel strikt ab! Kaufen Sie dieses Gerät NICHT für den Kabelbetrieb.",
+    alertWarningTitle: "Provider-Edition / Internationale Variante",
+    alertWarningDesc: "Dieses Gerät stammt aus einem Provider-Vertrieb oder einem internationalen Kanal. Bei DSL funktioniert es an allen Anbietern. Bei Kabel (z. B. PŸUR 2000 2913) verlangen Sie vor dem Kauf zwingend eine Bestätigung, dass die CM-MAC vom Altanbieter freigegeben wurde.",
+
+    // Result cards fields
+    fieldEdition: "Edition / Label",
+    fieldOem: "OEM-Firmware-Kennung",
+    fieldProvider: "Provider / Vertriebsweg",
+    fieldColor: "Gehäusefarbe",
+    fieldDetails: "Details & Prüfung:",
+    fieldTip: "Kauf-Tipp:",
+
+    // Serial decoder
+    serialHeading: "Seriennummer & Herstellungsdatum entschlüsselt",
+    warrantyActive: "🛡️ 5-Jahre AVM-Garantie aktiv",
+    warrantyExpired: "Garantiezeitraum abgelaufen",
+    prodYear: "Produktionsjahr",
+    calWeek: "Kalenderwoche",
+    dayOfWeek: "Wochentag",
+    estDate: "Datum (ca.)",
+    routerFreedomLaw: "Gesetzliche Routerfreiheit (01.08.2016):",
+    preRouterFreedom: "⚠️ Vor dem 01.08.2016 gefertigt: Falls es sich um einen Kabel-Router handelt, ist dieses Gerät fast sicher ein altes Leihgerät und wird an Kabelanschlüssen NICHT mehr freigeschaltet.",
+    postRouterFreedom: "✅ Nach Inkrafttreten der Routerfreiheit (01.08.2016) gefertigt. Bei Retail-Artikelnummern garantiert für freie Aktivierung zugelassen.",
+
+    // MAC analyzer
+    macHeading: "MAC-Adresse & Herstellerauthentizität",
+    macVerified: "✅ Echte AVM-Hardware (OUI verifiziert)",
+    macUnknown: "⚠️ Unbekannter OUI",
+    macVendor: "Hersteller / Vendor",
+    macAssignment: "OUI Zuordnung",
+    macNoteCable: "Wichtig für Kabel-Router (CM-MAC): Kabelanbieter (Vodafone, PŸUR) benötigen zur Freischaltung immer die CM-MAC (Cable Modem MAC), nicht die LAN-MAC oder WAN-MAC!",
+
+    // Live Network Probe
+    liveHeading: "Live-Netzwerk-Prüfung (LAN / Wi-Fi)",
+    liveSubheading: "Sind Sie aktuell mit dem WLAN oder LAN der FRITZ!Box verbunden? Prüfen Sie direkt per Netzwerk-Abfrage das interne OEM-Branding (z. B. avm, 1und1, kdg).",
+    liveBtn: "FRITZ!Box jetzt abfragen",
+    liveChecking: "Prüfe FRITZ!Box unter",
+    liveUnbranded: "✅ 100% UNBRANDED (avm)",
+    liveBranded: "⚠️ BRANDED (OEM:",
+    liveOemLabel: "OEM-Branding",
+    liveFritzOs: "FRITZ!OS Version",
+    liveHwRev: "Hardware Revision",
+    liveSerial: "Seriennummer",
+    liveFail: "FRITZ!Box nicht erreicht unter",
+    liveFailTip: "Tipp: Wenn Sie nicht im selben WLAN/LAN sind oder die Box noch nicht gekauft haben, nutzen Sie die Artikelnummern-Prüfung oben mit dem Aufkleber des Verkäufers!",
+    evaTitle: "Profi-Methode: EVA Bootloader / ADAM2 FTP-Check",
+    evaSubtitle: "Die 100% unbestechliche Hardware-Methode für Bootloader-Abfragen auf Port 21",
+    evaDesc: "In den ersten 5 bis 10 Sekunden nach dem Einstecken des Netzteils antwortet die FRITZ!Box auf Port 21 (FTP) im EVA-Bootloader. Dort ist die Environment-Variable firmware_version fest hinterlegt:",
+
+    // Database tab
+    dbHeading: "Modell- & Artikelnummern-Katalog",
+    dbSubheading: "Vollständige Übersicht aller Retail- und Provider-Varianten",
+    dbSearchPlaceholder: "Modell oder Art.-Nr. suchen...",
+    dbFilterAll: "Alle Kategorien",
+    dbFilterCable: "Kabel (Cable)",
+    dbFilterDsl: "DSL / VDSL",
+    dbFilterFiber: "Glasfaser (Fiber)",
+    dbFilterMobile: "Mobilfunk (LTE / 5G)",
+    dbColModel: "Modell & Typ",
+    dbColArtNo: "Artikel-Nr.",
+    dbColStatus: "Status",
+    dbColDetails: "Vertriebsweg / Details",
+    dbNoMatches: "Keine passenden Modelle oder Artikelnummern gefunden.",
+
+    // Buyer guide tab
+    guideHeading: "Gebrauchtkauf-Ratgeber & Checkliste",
+    guideSubheading: "Diese 4 Fragen sollten Sie jedem Verkäufer auf eBay oder Kleinanzeigen stellen, bevor Sie bezahlen:",
+    guideQ1Title: "1. Foto vom Typenschild anfordern",
+    guideQ1Text: "Bitten Sie den Verkäufer um ein scharfes Foto des Aufklebers auf der Unterseite. Prüfen Sie die Artikel-Nr. hier im Checker. Wenn der Verkäufer das Typenschild nicht zeigen will, kaufen Sie nicht!",
+    guideQ2Title: "2. Kabelmodems: CM-MAC Abmeldebestätigung",
+    guideQ2Text: "Bei Kabel-FRITZ!Boxen (6690, 6660, 6591, 6490): Selbst wenn es eine Retail-Nummer ist, muss die CM-MAC im System des Vorbesitzers ausgetragen sein. Fragen Sie: 'Wurde der Router bereits aus Ihrem Vertrag ausgetragen?'",
+    guideQ3Title: "3. Original-Netzteil vorhanden?",
+    guideQ3Text: "Große FRITZ!Boxen wie die 7590 oder 6660 benötigen Netzteile mit 12V und mindestens 2,5A bis 3,5A. Billige 1A-Netzteile führen zu Abstürzen und defekten Festplatten.",
+    guideQ4Title: "4. AVM 5-Jahre Garantie & Alter",
+    guideQ4Text: "Geben Sie die Seriennummer oben ein. Wenn das Gerät jünger als 5 Jahre ist und der Verkäufer eine Rechnung beilegen kann, haben Sie bei Defekten noch Anspruch auf direkten AVM-Austausch.",
+    guideLawTitle: "Hintergrund: Die Routerfreiheit in Deutschland (§ 73 TKG)",
+    guideLawText: "Seit dem 1. August 2016 dürfen Kunden in Deutschland ihren eigenen Router wählen. Doch Vorsicht: Dieser Anspruch gilt ausschließlich für Geräte, die als freie Handelsware verkauft wurden. Provider weigern sich zu Recht, ehemalige Leihgeräte an neuen Verträgen zu provisionieren.",
+
+    // General
+    noInputTitle: "Keine Eingabe gefunden",
+    noInputDesc: "Bitte geben Sie eine Artikelnummer (z. B. 2000 2910, 2000 2913), eine Seriennummer (z. B. N514...) oder einen Modellnamen ein.",
+    notFoundTitle: "Kein exakter Treffer in der Datenbank",
+    notFoundDesc: "Die Eingabe konnte nicht direkt zugeordnet werden.",
+    fallbackArtDetected: "Gültige AVM-Artikelnummer erkannt (2000er Serie)"
+  }
+};
+
+function t(key) {
+  const lang = I18N[currentLang] ? currentLang : 'en';
+  return I18N[lang][key] || I18N['en'][key] || key;
+}
+
+// Set active language
+function setLanguage(lang) {
+  if (lang !== 'en' && lang !== 'de') lang = 'en';
+  currentLang = lang;
+  if (typeof localStorage !== 'undefined') {
+    localStorage.setItem('fb_checker_lang', lang);
+  }
+  updateStaticTranslations();
+  // Rerun check if there is an active input
+  const input = document.getElementById("universalInput");
+  if (input && input.value.trim()) {
+    performCheck(input.value.trim());
+  }
+  renderDatabaseTable();
+}
+
+// Update all HTML elements with data-i18n attributes
+function updateStaticTranslations() {
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (key && t(key)) {
+      el.innerHTML = t(key);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key && t(key)) {
+      el.setAttribute("placeholder", t(key));
+    }
+  });
+
+  // Update language toggle button text
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.innerHTML = currentLang === 'en' ? '🇬🇧 EN' : '🇩🇪 DE';
+    langBtn.title = currentLang === 'en' ? 'Switch to German (DE)' : 'Auf Englisch umschalten (EN)';
+  }
+}
+
+// ==================== CORE CHECKER & LOGIC ====================
+
+// Helper to sanitize and normalize article number
+function normalizeArticleNumber(input) {
+  if (!input) return "";
+  const cleaned = input.replace(/[^0-9]/g, "");
+  if (cleaned.length === 8 && cleaned.startsWith("2000")) {
+    return cleaned.slice(0, 4) + " " + cleaned.slice(4);
+  }
+  return input.trim();
+}
+
+// Find model and article details from database (with heuristic fallback!)
+function lookupArticleNumber(rawInput) {
+  const normalized = normalizeArticleNumber(rawInput);
+  const compact = rawInput.replace(/[^0-9]/g, "");
+
+  // 1. Exact or compact match
+  for (const item of FRITZBOX_DATABASE) {
+    for (const art of item.articleNumbers) {
+      const artCompact = art.artNo.replace(/[^0-9]/g, "");
+      if (art.artNo === normalized || (compact.length >= 7 && artCompact === compact)) {
+        return {
+          found: true,
+          model: item.model,
+          category: item.category,
+          modelDescription: item.description,
+          tips: currentLang === 'de' ? (item.tips_de || item.tips || "") : (item.tips || ""),
+          article: art
+        };
+      }
+    }
+  }
+
+  // 2. Heuristic fallback for any 2000 xxxx number
+  if (compact.length === 8 && compact.startsWith("2000")) {
+    const suffix = parseInt(compact.slice(4), 10);
+    let probableModel = "AVM FRITZ!Box (Series 2000 " + compact.slice(4) + ")";
+    let probableCategory = "Router / Mesh Hardware";
+
+    if (suffix >= 2900 && suffix <= 3000) {
+      probableModel = "FRITZ!Box 6660 Cable / 7590 AX / 7530 AX Generation";
+      probableCategory = "DOCSIS 3.1 / Wi-Fi 6";
+    } else if (suffix >= 3000 && suffix <= 3100) {
+      probableModel = "FRITZ!Box 7690 / 5590 / 5690 Generation";
+      probableCategory = "Wi-Fi 7 / Fiber / Modern DSL";
+    } else if (suffix >= 2800 && suffix < 2900) {
+      probableModel = "FRITZ!Box 6591 Cable / 7590 / 7530 Generation";
+      probableCategory = "VDSL Supervectoring / DOCSIS 3.1";
+    } else if (suffix >= 2700 && suffix < 2800) {
+      probableModel = "FRITZ!Box 6490 Cable / 7580 / 7430 Generation";
+      probableCategory = "VDSL / DOCSIS 3.0";
+    }
+
+    return {
+      found: true,
+      isHeuristic: true,
+      model: probableModel,
+      category: probableCategory,
+      modelDescription: "Unindexed AVM Article Number variant (" + normalized + ").",
+      tips: currentLang === 'de'
+        ? "Dieser spezifische Suffix steht typischerweise für eine Provider-Sonderedition, einen Mietrouter oder eine ausländische Variante. Fragen Sie den Verkäufer nach der genauen Modellbezeichnung und dem Original-Provider!"
+        : "This specific suffix typically designates a regional ISP special edition, rental device, or international variant. Ask the seller for the exact model name and previous carrier history!",
+      article: {
+        artNo: normalized,
+        status: "branded",
+        risk: "warning",
+        label: currentLang === 'de' ? "Regionale Provider- oder Auslands-Edition" : "Regional ISP or International Edition",
+        label_de: "Regionale Provider- oder Auslands-Edition",
+        provider: currentLang === 'de' ? "Telekommunikationsanbieter / Regionaler Vertrieb" : "ISP / Regional Telecom Carrier",
+        oem: "provider / avme",
+        color: "White / Red / Black",
+        details: currentLang === 'de'
+          ? "Artikelnummer beginnt mit 2000 (echtes AVM-Produkt), ist jedoch nicht in der deutschen Standard-Retail-Liste. Häufig von Anbietern wie PŸUR, O2, Vodafone oder internationalen Netzbetreibern vergeben. Prüfen Sie vor dem Kauf, ob es sich um ein unberechtigtes Leihgerät handelt!"
+          : "Article number starts with 2000 (authentic AVM hardware), but is not in the standard German retail list. Often issued by cable/DSL ISPs (such as PŸUR, O2, Vodafone) or international operators. Verify it is not an unreturned rental device before purchasing!"
+      }
+    };
+  }
+
+  return {
+    found: false,
+    input: rawInput,
+    normalized: normalized
+  };
+}
+
+// Decode AVM Serial Number (DIN EN 60062)
+function decodeSerialNumber(rawSerial) {
+  if (!rawSerial) return null;
+  const cleaned = rawSerial.trim().toUpperCase().replace(/[\s.-]/g, "");
+  const match = cleaned.match(/^([A-Z])(\d{2})(\d)/);
+  if (!match) return null;
+
+  const yearChar = match[1];
+  const calWeek = parseInt(match[2], 10);
+  const dayDigit = parseInt(match[3], 10);
+
+  const year = PRODUCTION_YEAR_MAP[yearChar] || null;
+  const dayNameEn = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][dayDigit] || `Day ${dayDigit}`;
+  const dayNameDe = DAY_NAMES[dayDigit] || `Tag ${dayDigit}`;
+  const dayName = currentLang === 'de' ? dayNameDe : dayNameEn;
+
+  if (!year || calWeek < 1 || calWeek > 53 || dayDigit < 1 || dayDigit > 7) {
+    return {
+      valid: false,
+      raw: rawSerial,
+      error: currentLang === 'de' ? "Ungültiger Produktionscode im ersten Block." : "Invalid production code in first block."
+    };
+  }
+
+  const simpleDate = new Date(year, 0, 1 + (calWeek - 1) * 7 + (dayDigit - 1));
+  const dateFormatted = simpleDate.toLocaleDateString(currentLang === 'de' ? "de-DE" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+  const warrantyExpires = new Date(simpleDate);
+  warrantyExpires.setFullYear(warrantyExpires.getFullYear() + 5);
+  const now = new Date();
+  const hasWarranty = now < warrantyExpires;
+  const isPreRouterFreiheit = (year < 2016) || (year === 2016 && calWeek < 31);
+
+  return {
+    valid: true,
+    raw: rawSerial,
+    code: `${yearChar}${match[2]}${dayDigit}`,
+    year: year,
+    calendarWeek: calWeek,
+    dayName: dayName,
+    estimatedDate: dateFormatted,
+    warrantyValid: hasWarranty,
+    warrantyExpiryDate: warrantyExpires.toLocaleDateString(currentLang === 'de' ? "de-DE" : "en-US"),
+    isPreRouterFreiheit: isPreRouterFreiheit
+  };
+}
+
+// Analyze MAC address and CWMP account
+function analyzeMacAddress(rawMac) {
+  if (!rawMac) return null;
+  let cleaned = rawMac.trim().toUpperCase();
+
+  if (cleaned.includes("-")) {
+    const parts = cleaned.split("-");
+    if (parts[0].length === 6) {
+      cleaned = parts[0] + parts.slice(1).join("");
+    }
+  }
+
+  const hex = cleaned.replace(/[^0-9A-F]/g, "");
+  if (hex.length < 6) return null;
+
+  const prefix = `${hex.slice(0, 2)}:${hex.slice(2, 4)}:${hex.slice(4, 6)}`;
+  const fullMac = hex.length === 12
+    ? `${hex.slice(0, 2)}:${hex.slice(2, 4)}:${hex.slice(4, 6)}:${hex.slice(6, 8)}:${hex.slice(8, 10)}:${hex.slice(10, 12)}`
+    : null;
+
+  const matchedOui = AVM_OUIS.find(o => o.prefix === prefix);
+
+  return {
+    raw: rawMac,
+    mac: fullMac || prefix,
+    prefix: prefix,
+    isAvm: !!matchedOui,
+    vendor: matchedOui ? matchedOui.vendor : (currentLang === 'de' ? "Unbekannt / Non-AVM" : "Unknown / Non-AVM"),
+    note: matchedOui ? matchedOui.note : (currentLang === 'de' ? "Prefix stimmt nicht mit bekannten AVM-Bereichen überein." : "Prefix does not match known AVM hardware ranges."),
+    isCwmp: rawMac.includes("-") || rawMac.startsWith("00040E")
+  };
+}
+
+// Parse unstructured text or multi-attribute OCR
+function parseRawInput(text) {
+  if (!text) return null;
+  const result = {
+    articleNumber: null,
+    serialNumber: null,
+    macAddress: null,
+    modelQuery: null
+  };
+
+  const artMatch = text.match(/2000[\s.-]?[0-9]{4}/);
+  if (artMatch) {
+    result.articleNumber = normalizeArticleNumber(artMatch[0]);
+  }
+
+  const serMatch = text.match(/\b([A-Za-z]\d{3}[.\s-]?\d{3}[.\s-]?\d{2}[.\s-]?\d{3}[.\s-]?\d{3})\b/) ||
+                   text.match(/\b([A-HJ-NP-X]\d{2}[1-7])\b/);
+  if (serMatch) {
+    result.serialNumber = serMatch[1];
+  }
+
+  const macMatch = text.match(/([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})/) ||
+                   text.match(/00040E[-0-9A-Fa-f]{6,12}/i);
+  if (macMatch) {
+    result.macAddress = macMatch[0];
+  }
+
+  const modelMatch = text.match(/\b(6690|6660|6591|6590|6490|6430|7690|7590|7530|7520|7510|7490|7430|7390|7362|5590|5530|5491|5490|6850|6890|6820)\b/i);
+  if (modelMatch) {
+    result.modelQuery = modelMatch[0];
+  }
+
+  return result;
+}
+
+// Comprehensive Smart Check handler
+function runSmartCheck(inputString) {
+  if (!inputString || !inputString.trim()) {
+    return { error: t("noInputDesc") };
+  }
+
+  const parsed = parseRawInput(inputString);
+  const results = {
+    originalInput: inputString.trim(),
+    parsed: parsed,
+    articleResult: null,
+    serialResult: null,
+    macResult: null,
+    modelMatches: []
+  };
+
+  const artToCheck = parsed.articleNumber || inputString;
+  const artLookup = lookupArticleNumber(artToCheck);
+  if (artLookup.found) {
+    results.articleResult = artLookup;
+  }
+
+  const serToCheck = parsed.serialNumber || inputString;
+  const serDecoded = decodeSerialNumber(serToCheck);
+  if (serDecoded && serDecoded.valid) {
+    results.serialResult = serDecoded;
+  }
+
+  const macToCheck = parsed.macAddress || inputString;
+  const macAnalysis = analyzeMacAddress(macToCheck);
+  if (macAnalysis && (macAnalysis.isAvm || macToCheck.includes(":") || macToCheck.includes("-"))) {
+    results.macResult = macAnalysis;
+  }
+
+  const query = (parsed.modelQuery || inputString).toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (query.length >= 3) {
+    for (const item of FRITZBOX_DATABASE) {
+      const cleanModel = item.model.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (cleanModel.includes(query) || (parsed.modelQuery && cleanModel.includes(parsed.modelQuery.toLowerCase()))) {
+        results.modelMatches.push(item);
+      }
+    }
+  }
+
+  return results;
+}
+
+// ==================== UI RENDERING & EVENT CONTROLLER ====================
+
+if (typeof document !== 'undefined') {
+  document.addEventListener("DOMContentLoaded", () => {
+    initUI();
+  });
+}
+
+function initUI() {
+  const searchInput = document.getElementById("universalInput");
+  const checkBtn = document.getElementById("checkBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const resultsContainer = document.getElementById("resultsContainer");
+  const samplePills = document.querySelectorAll(".sample-pill");
+  const tabs = document.querySelectorAll(".nav-tab");
+  const tabContents = document.querySelectorAll(".tab-content");
+  const langToggleBtn = document.getElementById("langToggle");
+
+  // Language switcher event
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener("click", () => {
+      setLanguage(currentLang === 'en' ? 'de' : 'en');
+    });
+  }
+
+  // Initialize static translations
+  updateStaticTranslations();
+
+  // Tab switching
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-tab");
+      tabs.forEach(t => t.classList.remove("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400"));
+      tabs.forEach(t => t.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400"));
+      tab.classList.add("active", "border-indigo-600", "text-indigo-600", "dark:text-indigo-400", "dark:border-indigo-400");
+      tab.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+
+      tabContents.forEach(c => {
+        if (c.id === target) {
+          c.classList.remove("hidden");
+        } else {
+          c.classList.add("hidden");
+        }
+      });
+    });
+  });
+
+  // Sample pill quick clicks
+  samplePills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      const val = pill.getAttribute("data-val");
+      if (searchInput) {
+        searchInput.value = val;
+        performCheck(val);
+      }
+    });
+  });
+
+  // Check button click
+  if (checkBtn) {
+    checkBtn.addEventListener("click", () => {
+      if (searchInput) performCheck(searchInput.value);
+    });
+  }
+
+  // Clear button click
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (resultsContainer) resultsContainer.innerHTML = "";
+      resultsContainer.classList.add("hidden");
+    });
+  }
+
+  // Enter key in input
+  if (searchInput) {
+    searchInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        performCheck(searchInput.value);
+      }
+    });
+  }
+
+  // Live probe button
+  const probeBtn = document.getElementById("probeBtn");
+  if (probeBtn) {
+    probeBtn.addEventListener("click", () => {
+      const ip = document.getElementById("probeIp").value || "192.168.178.1";
+      runLiveProbe(ip);
+    });
+  }
+
+  // Render Database Explorer Table
+  renderDatabaseTable();
+
+  // Search filter for Database Explorer
+  const dbSearch = document.getElementById("dbSearchInput");
+  const dbCategoryFilter = document.getElementById("dbCategoryFilter");
+  if (dbSearch) {
+    dbSearch.addEventListener("input", () => renderDatabaseTable());
+  }
+  if (dbCategoryFilter) {
+    dbCategoryFilter.addEventListener("change", () => renderDatabaseTable());
+  }
+}
+
+// Perform unified smart check and render results
+function performCheck(query) {
+  const container = document.getElementById("resultsContainer");
+  if (!container) return;
+
+  if (!query || !query.trim()) {
+    container.innerHTML = `
+      <div class="p-6 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl text-amber-800 dark:text-amber-200">
+        <p class="font-semibold text-lg">⚠️ ${escapeHtml(t("noInputTitle"))}</p>
+        <p class="text-sm mt-1">${escapeHtml(t("noInputDesc"))}</p>
+      </div>
+    `;
+    container.classList.remove("hidden");
+    return;
+  }
+
+  const res = runSmartCheck(query);
+  renderResults(res, container);
+  container.classList.remove("hidden");
+  container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// Render check results
+function renderResults(res, container) {
+  let html = "";
+
+  const hasArticle = !!res.articleResult;
+  const hasSerial = !!res.serialResult;
+  const hasMac = !!res.macResult;
+  const hasModels = res.modelMatches && res.modelMatches.length > 0;
+
+  if (!hasArticle && !hasSerial && !hasMac && !hasModels) {
+    html += `
+      <div class="p-6 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-700 dark:text-slate-200">
+        <div class="flex items-start gap-4">
+          <div class="text-3xl">🔍</div>
+          <div>
+            <h3 class="text-lg font-bold">${escapeHtml(t("notFoundTitle"))}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Input: <strong>"${escapeHtml(res.originalInput)}"</strong> could not be matched.
+            </p>
+            <div class="mt-4 p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-sm">
+              <p class="font-semibold text-slate-800 dark:text-slate-200">💡 Sticker Tips:</p>
+              <ul class="list-disc list-inside mt-2 space-y-1 text-slate-600 dark:text-slate-400">
+                <li><strong>Article Number:</strong> Starts with <code>2000</code> followed by 4 digits (e.g. <code>2000 2910</code>, <code>2000 2913</code>).</li>
+                <li><strong>Serial Number:</strong> Starts with a letter (e.g. <code>N514...</code> or <code>M243...</code>).</li>
+                <li><strong>Model:</strong> e.g. <code>7590</code>, <code>6660</code>, <code>6591</code>, <code>5590</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    container.innerHTML = html;
+    return;
+  }
+
+  // 1. Primary Verdict Card (if article number found)
+  if (hasArticle) {
+    const art = res.articleResult.article;
+    const model = res.articleResult.model;
+    const category = res.articleResult.category;
+    const tips = currentLang === 'de' ? (res.articleResult.tips_de || res.articleResult.tips) : res.articleResult.tips;
+    const artLabel = currentLang === 'de' ? (art.label_de || art.label) : art.label;
+    const artDetails = currentLang === 'de' ? (art.details_de || art.details) : art.details;
+
+    let badgeClass = "";
+    let badgeText = "";
+    let alertBox = "";
+
+    if (art.status === "retail") {
+      badgeClass = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30";
+      badgeText = t("badgeRetail");
+      alertBox = `
+        <div class="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-800 dark:text-emerald-200 text-sm">
+          <p class="font-bold flex items-center gap-2">
+            <span>🛡️</span> ${escapeHtml(t("alertRetailTitle"))}
+          </p>
+          <p class="mt-1">
+            ${escapeHtml(t("alertRetailDesc"))}
+          </p>
+        </div>
+      `;
+    } else if (art.risk === "danger") {
+      badgeClass = "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30";
+      badgeText = t("badgeDanger");
+      alertBox = `
+        <div class="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl text-red-800 dark:text-red-200 text-sm">
+          <p class="font-bold flex items-center gap-2">
+            <span>⚠️</span> ${escapeHtml(t("alertDangerTitle"))}
+          </p>
+          <p class="mt-1">
+            ${escapeHtml(t("alertDangerDesc"))}
+          </p>
+        </div>
+      `;
+    } else if (art.risk === "warning") {
+      badgeClass = "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30";
+      badgeText = res.articleResult.isHeuristic ? t("badgeHeuristic") : t("badgeWarning");
+      alertBox = `
+        <div class="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-800 dark:text-amber-200 text-sm">
+          <p class="font-bold flex items-center gap-2">
+            <span>ℹ️</span> ${escapeHtml(t("alertWarningTitle"))}
+          </p>
+          <p class="mt-1">
+            ${escapeHtml(t("alertWarningDesc"))}
+          </p>
+        </div>
+      `;
+    } else {
+      badgeClass = "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30";
+      badgeText = t("badgeInternational");
+    }
+
+    html += `
+      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badgeClass} mb-2">
+              ${badgeText}
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              ${escapeHtml(model)}
+              <span class="text-sm font-normal px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                ${escapeHtml(category)}
+              </span>
+            </h2>
+          </div>
+          <div class="text-right">
+            <span class="text-xs uppercase tracking-wider text-slate-400 block font-semibold">${escapeHtml(t("testedArtNo"))}</span>
+            <span class="text-xl font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(art.artNo)}</span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-4">
+          ${alertBox}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs font-medium">${escapeHtml(t("fieldEdition"))}</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(artLabel)}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs font-medium">${escapeHtml(t("fieldOem"))}</span>
+              <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(art.oem || "avm")}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs font-medium">${escapeHtml(t("fieldProvider"))}</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(art.provider)}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs font-medium">${escapeHtml(t("fieldColor"))}</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(art.color || "Standard")}</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-800 text-sm">
+            <p class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(t("fieldDetails"))}</p>
+            <p class="text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(artDetails)}</p>
+            ${tips ? `<p class="mt-2 text-indigo-600 dark:text-indigo-400 font-medium">💡 ${escapeHtml(t("fieldTip"))} ${escapeHtml(tips)}</p>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. Serial Number Decoder Card
+  if (hasSerial) {
+    const s = res.serialResult;
+    const warrantyClass = s.warrantyValid
+      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800"
+      : "text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800";
+
+    html += `
+      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📅</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(t("serialHeading"))}</h3>
+              <p class="text-xs text-slate-400 font-mono">Code: ${escapeHtml(s.code)} (raw: ${escapeHtml(s.raw)})</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold border ${warrantyClass}">
+            ${s.warrantyValid ? escapeHtml(t("warrantyActive")) : escapeHtml(t("warrantyExpired"))}
+          </span>
+        </div>
+
+        <div class="p-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm mb-4">
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("prodYear"))}</span>
+              <span class="text-lg font-bold text-indigo-600 dark:text-indigo-400">${s.year}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("calWeek"))}</span>
+              <span class="text-lg font-bold text-indigo-600 dark:text-indigo-400">CW ${s.calendarWeek}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("dayOfWeek"))}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-1 block">${escapeHtml(s.dayName)}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("estDate"))}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-1 block">${escapeHtml(s.estimatedDate)}</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border text-sm ${s.isPreRouterFreiheit ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200' : 'bg-slate-50 dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300'}">
+            <p class="font-semibold">${escapeHtml(t("routerFreedomLaw"))}</p>
+            <p class="mt-1">
+              ${s.isPreRouterFreiheit ? escapeHtml(t("preRouterFreedom")) : escapeHtml(t("postRouterFreedom"))}
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. MAC & CWMP Card
+  if (hasMac) {
+    const m = res.macResult;
+    html += `
+      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌐</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(t("macHeading"))}</h3>
+              <p class="text-xs text-slate-400 font-mono">${escapeHtml(m.mac)} (Prefix: ${escapeHtml(m.prefix)})</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold border ${m.isAvm ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}">
+            ${m.isAvm ? escapeHtml(t("macVerified")) : escapeHtml(t("macUnknown"))}
+          </span>
+        </div>
+        <div class="p-6 text-sm space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("macVendor"))}</span>
+              <span class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(m.vendor)}</span>
+            </div>
+            <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span class="text-slate-400 block text-xs">${escapeHtml(t("macAssignment"))}</span>
+              <span class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(m.note)}</span>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+            <p class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(t("macNoteCable"))}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. Model Catalog Matches (if model query matched)
+  if (hasModels && !hasArticle) {
+    html += `
+      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700/60">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Matching Models & Article Numbers Comparison</h3>
+          <p class="text-xs text-slate-400">Compare the number on your sticker with the known hardware editions:</p>
+        </div>
+        <div class="p-6 space-y-6">
+    `;
+
+    res.modelMatches.forEach(item => {
+      html += `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">${escapeHtml(item.model)}</h4>
+            <span class="text-xs px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-medium">
+              ${escapeHtml(item.category)}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">${escapeHtml(item.description)}</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      `;
+
+      item.articleNumbers.forEach(art => {
+        const isRetail = art.status === "retail";
+        const border = isRetail ? "border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/20" : "border-red-200 dark:border-red-800 bg-red-50/40 dark:bg-red-950/20";
+        const icon = isRetail ? "✅" : (art.risk === "danger" ? "⛔" : "⚠️");
+        const artLbl = currentLang === 'de' ? (art.label_de || art.label) : art.label;
+        const artDet = currentLang === 'de' ? (art.details_de || art.details) : art.details;
+
+        html += `
+          <div class="p-3 rounded-lg border ${border}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(art.artNo)}</span>
+              <span class="font-semibold ${isRetail ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">${icon} ${escapeHtml(artLbl)}</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400">${escapeHtml(artDet)}</p>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+    });
+
+    html += `
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+}
+
+// Live Network Probe via API / Client Fetch
+async function runLiveProbe(ip) {
+  const resultDiv = document.getElementById("probeResult");
+  const btn = document.getElementById("probeBtn");
+  if (!resultDiv) return;
+
+  resultDiv.classList.remove("hidden");
+  resultDiv.innerHTML = `
+    <div class="flex items-center gap-3 text-slate-600 dark:text-slate-300 text-sm">
+      <div class="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      <span>${escapeHtml(t("liveChecking"))} <strong>http://${escapeHtml(ip)}/jason_boxinfo.xml</strong> ...</span>
+    </div>
+  `;
+
+  if (btn) btn.disabled = true;
+
+  try {
+    const resp = await fetch(`api.php?action=probe&ip=${encodeURIComponent(ip)}`);
+    const data = await resp.json();
+
+    if (data.success && data.data) {
+      renderLiveProbeSuccess(data.data, ip, resultDiv);
+    } else {
+      renderLiveProbeError(data.error || "FRITZ!Box not reachable.", ip, resultDiv);
+    }
+  } catch (err) {
+    try {
+      const direct = await fetch(`http://${ip}/jason_boxinfo.xml`, { mode: 'cors' });
+      const text = await direct.text();
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(text, "text/xml");
+      const name = xmlDoc.querySelector("Name")?.textContent || "FRITZ!Box";
+      const oem = xmlDoc.querySelector("OEM")?.textContent?.toLowerCase() || "unknown";
+      const version = xmlDoc.querySelector("Version")?.textContent || "";
+      const serial = xmlDoc.querySelector("Serial")?.textContent || "";
+
+      renderLiveProbeSuccess({
+        name: name,
+        oem: oem,
+        firmwareVersion: version,
+        serial: serial,
+        isRetail: oem === "avm",
+        brandingLabel: oem === "avm" ? "Free Retail / Unbranded" : `Branded (${oem})`
+      }, ip, resultDiv);
+    } catch (directErr) {
+      renderLiveProbeError(`Connection failed. Ensure you are connected to the FRITZ!Box Wi-Fi or LAN cable (IP: ${ip}).`, ip, resultDiv);
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderLiveProbeSuccess(data, ip, container) {
+  const isRetail = data.oem === "avm";
+  const badgeClass = isRetail
+    ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30"
+    : "bg-red-500/10 text-red-600 border-red-500/30";
+
+  container.innerHTML = `
+    <div class="p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+            ${isRetail ? escapeHtml(t("liveUnbranded")) : `${escapeHtml(t("liveBranded"))} ${escapeHtml(data.oem)})`}
+          </span>
+          <h3 class="text-xl font-black text-slate-900 dark:text-white mt-2">${escapeHtml(data.name || "FRITZ!Box")}</h3>
+        </div>
+        <div class="text-right text-xs font-mono text-slate-400">
+          IP: ${escapeHtml(ip)}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-4">
+        <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+          <span class="text-slate-400 block">${escapeHtml(t("liveOemLabel"))}</span>
+          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.oem)}</span>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+          <span class="text-slate-400 block">${escapeHtml(t("liveFritzOs"))}</span>
+          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.firmwareVersion || "-")}</span>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+          <span class="text-slate-400 block">${escapeHtml(t("liveHwRev"))}</span>
+          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.hardwareRevision || "-")}</span>
+        </div>
+        <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+          <span class="text-slate-400 block">${escapeHtml(t("liveSerial"))}</span>
+          <span class="font-mono font-bold text-slate-900 dark:text-white text-sm">${escapeHtml(data.serial || "-")}</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 dark:text-slate-400">
+        Status: <strong>${escapeHtml(data.brandingLabel || data.oem)}</strong>.
+        ${isRetail ? 'This device runs official AVM firmware without provider locks.' : 'This device is configured with provider branding / ISP settings.'}
+      </p>
+    </div>
+  `;
+}
+
+function renderLiveProbeError(errMsg, ip, container) {
+  container.innerHTML = `
+    <div class="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-800 dark:text-amber-200 text-sm">
+      <p class="font-semibold flex items-center gap-2">
+        <span>⚠️</span> ${escapeHtml(t("liveFail"))} ${escapeHtml(ip)}
+      </p>
+      <p class="mt-1 text-xs text-amber-700 dark:text-amber-300">
+        ${escapeHtml(errMsg)}
+      </p>
+      <div class="mt-3 pt-3 border-t border-amber-200 dark:border-amber-800 text-xs">
+        <strong>${escapeHtml(t("fieldTip"))}</strong> ${escapeHtml(t("liveFailTip"))}
+      </div>
+    </div>
+  `;
+}
+
+// Render Database Explorer Table
+function renderDatabaseTable() {
+  const tbody = document.getElementById("dbTableBody");
+  const searchInput = document.getElementById("dbSearchInput");
+  const filterCategory = document.getElementById("dbCategoryFilter");
+  if (!tbody) return;
+
+  const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  const cat = filterCategory ? filterCategory.value : "all";
+
+  let rowsHtml = "";
+
+  FRITZBOX_DATABASE.forEach(item => {
+    if (cat !== "all") {
+      if (cat === "cable" && !item.category.toLowerCase().includes("cable")) return;
+      if (cat === "dsl" && !item.category.toLowerCase().includes("dsl")) return;
+      if (cat === "fiber" && !item.category.toLowerCase().includes("fiber")) return;
+      if (cat === "mobile" && !item.category.toLowerCase().includes("mobile") && !item.category.toLowerCase().includes("lte")) return;
+    }
+
+    if (query) {
+      const matchModel = item.model.toLowerCase().includes(query);
+      const matchArt = item.articleNumbers.some(a => a.artNo.replace(/\s/g, "").includes(query.replace(/\s/g, "")));
+      if (!matchModel && !matchArt) return;
+    }
+
+    item.articleNumbers.forEach((art) => {
+      const isRetail = art.status === "retail";
+      const badge = isRetail
+        ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Retail (Free)</span>`
+        : (art.risk === "danger"
+          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300">Rental (Blocked)</span>`
+          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Branded (ISP)</span>`);
+
+      const artDetails = currentLang === 'de' ? (art.details_de || art.details) : art.details;
+
+      rowsHtml += `
+        <tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <td class="p-3 font-semibold text-slate-900 dark:text-white">
+            ${escapeHtml(item.model)}
+            <span class="block text-xs font-normal text-slate-400">${escapeHtml(item.category)}</span>
+          </td>
+          <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">
+            ${escapeHtml(art.artNo)}
+          </td>
+          <td class="p-3">
+            ${badge}
+          </td>
+          <td class="p-3 text-xs text-slate-600 dark:text-slate-400">
+            <strong>${escapeHtml(art.provider)}</strong>: ${escapeHtml(artDetails)}
+          </td>
+        </tr>
+      `;
+    });
+  });
+
+  if (!rowsHtml) {
+    rowsHtml = `
+      <tr>
+        <td colspan="4" class="p-6 text-center text-sm text-slate-400">
+          ${escapeHtml(t("dbNoMatches"))}
+        </td>
+      </tr>
+    `;
+  }
+
+  tbody.innerHTML = rowsHtml;
+}
+
+// Utility: escape HTML
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// Node.js module export support
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    normalizeArticleNumber,
+    lookupArticleNumber,
+    decodeSerialNumber,
+    analyzeMacAddress,
+    parseRawInput,
+    runSmartCheck
+  };
+}
