@@ -316,6 +316,7 @@ const FRITZBOX_DATABASE = [
   {
     model: "FRITZ!Box 6360 / 6340 / 6320 Cable",
     category: "Cable (Legacy DOCSIS 3.0)",
+    eol: true,
     description: "Legacy pre-Routerfreiheit cable routers.",
     articleNumbers: [
       {
@@ -678,6 +679,7 @@ const FRITZBOX_DATABASE = [
   {
     model: "FRITZ!Box 7362 SL",
     category: "DSL (Wi-Fi 4)",
+    eol: true,
     description: "1&1 EXCLUSIVE OEM router. Never sold as unbranded retail!",
     articleNumbers: [
       {
@@ -731,6 +733,7 @@ const FRITZBOX_DATABASE = [
   {
     model: "FRITZ!Box 7390",
     category: "DSL (Legacy)",
+    eol: true,
     description: "Classic VDSL/ADSL2+ router with Gigabit & ISDN S0.",
     articleNumbers: [
       {
@@ -1034,6 +1037,7 @@ const FRITZBOX_DATABASE = [
   {
     model: "FRITZ!Box 7412",
     category: "DSL (Legacy Wi-Fi 4)",
+    eol: true,
     description: "1&1 EXCLUSIVE compact VDSL/ADSL router (1x LAN, 2.4 GHz Wi-Fi). Never sold at retail!",
     articleNumbers: [
       {
@@ -1216,6 +1220,239 @@ const FRITZBOX_DATABASE = [
         oem: "avm",
         color: "White / Red",
         details: "Unbranded retail Mesh repeater."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Repeater 3000",
+    category: "Repeater (Wi-Fi 5 Tri-Band Mesh)",
+    description: "Tri-band Wi-Fi 5 Mesh repeater with 2x Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2856",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater. Works with any router."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Repeater 1200",
+    category: "Repeater (Wi-Fi 5 Dual-Band Mesh)",
+    description: "Compact wall-plug Wi-Fi 5 Mesh repeater with Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2854",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Repeater 600",
+    category: "Repeater (Wi-Fi 4 Compact Mesh)",
+    description: "Ultra-compact 2.4 GHz Mesh repeater (no LAN port).",
+    articleNumbers: [
+      {
+        artNo: "2000 2853",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail Mesh repeater."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!WLAN Repeater 1750E",
+    category: "Repeater (Legacy Wi-Fi 5)",
+    eol: true,
+    description: "Classic dual-band Wi-Fi 5 repeater with Gigabit LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 2686",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail repeater (End-of-Life for feature updates)."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 5690 XGS",
+    category: "Fiber (XGS-PON / Wi-Fi 7)",
+    description: "10-Gigabit XGS-PON fiber flagship router with Wi-Fi 7 and 10 GbE WAN/LAN.",
+    articleNumbers: [
+      {
+        artNo: "2000 3105",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Official unbranded XGS-PON retail edition."
+      },
+      {
+        artNo: "2000 3164",
+        status: "branded",
+        risk: "warning",
+        label: "Provider Edition (Fiber ISP)",
+        label_de: "Provider-Edition (Glasfaser-Anbieter)",
+        provider: "Fiber ISP",
+        oem: "provider",
+        color: "White / Red",
+        details: "Provider-distributed XGS-PON variant. Confirm Modem-ID compatibility with your fiber carrier."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 4690",
+    category: "WAN / Mesh Router (Wi-Fi 7, No Modem)",
+    description: "Next-gen Wi-Fi 7 WAN router with 10 GbE WAN + 10 GbE LAN + 3x 2.5 GbE (no built-in modem).",
+    articleNumbers: [
+      {
+        artNo: "2000 3082",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Pure WAN router — NEVER ISP-locked. Ideal behind a fiber ONT or cable modem."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 4050",
+    category: "WAN / Mesh Router (Wi-Fi 6, No Modem)",
+    description: "Compact Wi-Fi 6 WAN router with DECT telephony (no built-in DSL/cable modem).",
+    articleNumbers: [
+      {
+        artNo: "2000 3052",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Pure WAN router — NEVER ISP-locked. Works behind any external modem or ONT."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 6860 5G",
+    category: "Mobile (5G / Wi-Fi 6 Outdoor & Indoor)",
+    description: "5G & LTE cellular router with Wi-Fi 6, PoE power, and weatherproof outdoor mounting option.",
+    articleNumbers: [
+      {
+        artNo: "2000 3048",
+        status: "retail",
+        label: "German Retail / Free Market (Freie Handelsware)",
+        label_de: "Freie Handelsware (Retail Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White",
+        details: "Official unbranded retail 5G router. SIM-lock free."
+      },
+      {
+        artNo: "2000 3182",
+        status: "retail",
+        label: "Retail Edition v2",
+        label_de: "Freie Handelsware v2",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White",
+        details: "Updated retail hardware batch. SIM-lock free."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 3490",
+    category: "DSL (Legacy Wi-Fi 5)",
+    eol: true,
+    description: "VDSL Vectoring router without telephony/DECT (data-only).",
+    articleNumbers: [
+      {
+        artNo: "2000 2680",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail edition (End-of-Life for new FRITZ!OS updates)."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 7360",
+    category: "DSL (Legacy Wi-Fi 4)",
+    eol: true,
+    description: "Legacy VDSL/ADSL2+ router with DECT.",
+    articleNumbers: [
+      {
+        artNo: "2000 2522",
+        status: "retail",
+        label: "German Retail v2 (Freie Handelsware)",
+        label_de: "Freie Handelsware v2",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail edition (End-of-Life)."
+      }
+    ]
+  },
+  {
+    model: "FRITZ!Box 7330",
+    category: "DSL (Legacy ADSL2+)",
+    eol: true,
+    description: "Legacy ADSL2+ router (no VDSL support).",
+    articleNumbers: [
+      {
+        artNo: "2000 2510",
+        status: "retail",
+        label: "German Retail (Freie Handelsware)",
+        label_de: "Freie Handelsware (Deutschland)",
+        provider: "None (AVM Retail)",
+        oem: "avm",
+        color: "White / Red",
+        details: "Unbranded retail edition (ADSL2+ only, End-of-Life)."
+      },
+      {
+        artNo: "2000 2545",
+        status: "retail",
+        label: "International Edition (Annex A/B)",
+        label_de: "Internationale Edition",
+        provider: "AVM International",
+        oem: "avme",
+        color: "White / Red",
+        details: "International ADSL2+ edition."
+      },
+      {
+        artNo: "2000 2537",
+        status: "branded",
+        risk: "warning",
+        label: "1&1 Surf & Phone (7330 SL)",
+        label_de: "1&1 Edition (7330 SL)",
+        provider: "1&1",
+        oem: "1und1",
+        color: "Black",
+        details: "1&1 SL variant (VoIP only, ADSL2+ only, End-of-Life)."
       }
     ]
   }

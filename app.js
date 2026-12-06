@@ -332,7 +332,166 @@ const I18N = {
     mobTabLive: "Live",
     mobTabDb: "Katalog",
     mobTabGuide: "Ratgeber",
-    pasteBtn: "Einfügen"
+    pasteBtn: "Einfügen",
+    safetyScoreLabel: "Kauf-Sicherheitswert",
+    eolWarningTitle: "Support-Ende (End-of-Life): Keine neuen Sicherheitsupdates",
+    eolWarningDesc: "Dieses ältere Modell erhält keine regulären FRITZ!OS-Funktions- oder Sicherheitsupdates mehr von AVM. Für Hauptanschlüsse wird ein moderneres Modell empfohlen."
+  },
+
+  ar: {
+    // Header & Meta
+    title: "فاحص FRITZ!Box",
+    subtitle: "حماية الشراء المستعمل وفحص الأجهزة",
+    tagline: "حماية من أجهزة الراوتر المؤجرة والمقفولة من شركات الاتصالات (Vodafone / PŸUR / 1&1)",
+    heroHeading: "افحص قبل الشراء: جهاز حر أم مقفول بشركة اتصالات؟",
+    heroText: "أدخل <strong>رقم القطعة (مثل 2000 2910 أو 2000 2913)</strong>، أو <strong>الرقم التسلسلي</strong>، أو <strong>عنوان MAC</strong>، أو الباركود <strong>EAN</strong> أو اسم الموديل. سيكتشف الفاحص فوراً إن كان جهازاً حراً أم جهازاً مؤجراً محظوراً.",
+
+    // Tabs
+    tabCheck: "الفاحص الشامل (قبل الشراء)",
+    tabLive: "فحص الشبكة المباشر",
+    tabDb: "دليل الموديلات والأرقام",
+    tabGuide: "دليل المشتري",
+
+    // Search bar
+    inputLabel: "أدخل رقم القطعة (Art.-Nr.) أو الرقم التسلسلي أو MAC أو EAN أو نص الملصق:",
+    inputPlaceholder: "مثال: 2000 2910 أو 2000 2913 أو 4023125029105 أو N514... أو 6660",
+    checkBtn: "فحص",
+    clearBtn: "مسح",
+    quickExamples: "أمثلة سريعة للتجربة:",
+
+    // Sticker orientation guide
+    stickerTitle: "دليل إرشادي: أين تجد البيانات على ملصق FRITZ!Box؟",
+    stickerSubtitle: "ستجد هذه البيانات على الملصق الأبيض أسفل أو خلف كل جهاز FRITZ!Box:",
+    stickerSimulation: "محاكاة الملصق",
+    stickerArtLabel: "رقم القطعة (Art.-Nr.)",
+    stickerArtTip: "← الأولوية القصوى: يحدد إن كان حراً أم مؤجراً!",
+    stickerSerLabel: "الرقم التسلسلي (Serial)",
+    stickerSerTip: "← يكشف تاريخ التصنيع وضمان 5 سنوات من AVM",
+    stickerMacLabel: "عنوان CM-MAC / MAC",
+    stickerMacTip: "← مطلوب من شركات الكيبل لتفعيل العقد",
+
+    // Status Badges
+    badgeRetail: "✅ نسخة تجارية حرة (UNBRANDED / RETAIL)",
+    badgeDanger: "⛔ تحذير: جهاز إيجار محظور (ISP RENTAL / BLOCKED)",
+    badgeWarning: "⚠️ نسخة مزود خدمة / دولية (1&1 / O2 / PŸUR)",
+    badgeInternational: "🌐 نسخة دولية / إقليمية",
+    badgeHeuristic: "ℹ️ تم التعرف على رقم قطعة AVM (تقدير ذكي)",
+
+    // Result texts
+    testedArtNo: "رقم القطعة المفحوص",
+    alertRetailTitle: "آمن للشراء المستعمل – حرية راوتر كاملة!",
+    alertRetailDesc: "هذا الجهاز نسخة تجارية رسمية حرة من AVM بدون قيود شركات اتصالات. يتلقى التحديثات مباشرة من AVM ويمكن تفعيله على أي مزود خدمة متوافق.",
+    alertDangerTitle: "خطر مرتفع: جهاز إيجار لشركة اتصالات (محظور التفعيل على الكيبل)",
+    alertDangerDesc: "هذا الجهاز يتبع مخزون الإيجار لشركة كيبل (مثل Vodafone أو Unitymedia). شركات الكيبل ترفض تفعيله على عقود جديدة. لا تشترِ هذا الجهاز للعمل كمودم كيبل!",
+    alertWarningTitle: "نسخة مزود خدمة أو نسخة دولية",
+    alertWarningDesc: "تم توزيع هذا الجهاز عبر مزود خدمة أو قناة دولية. في خطوط DSL يعمل على جميع الشركات، أما في الكيبل (مثل PŸUR 2000 2913) فتأكد من أن المالك السابق ألغى تسجيل CM-MAC من عقده.",
+
+    // Result cards fields
+    fieldEdition: "الإصدار / التوزيع",
+    fieldOem: "معرّف OEM للنظام",
+    fieldProvider: "المزود / قناة البيع",
+    fieldColor: "لون الجهاز",
+    fieldDetails: "التفاصيل والتقييم:",
+    fieldTip: "نصيحة للمشتري:",
+
+    // Serial decoder
+    serialHeading: "تحليل الرقم التسلسلي وتاريخ التصنيع",
+    warrantyActive: "🛡️ ضمان AVM (5 سنوات) ساري",
+    warrantyExpired: "انتهت فترة الضمان",
+    prodYear: "سنة الصنع",
+    calWeek: "الأسبوع",
+    dayOfWeek: "اليوم",
+    estDate: "التاريخ التقريبي",
+    routerFreedomLaw: "قانون حرية الراوتر (01.08.2016):",
+    preRouterFreedom: "⚠️ صُنع قبل 1 أغسطس 2016: إذا كان راوتر كيبل، فمن المؤكد تقريباً أنه جهاز إيجار قديم ولن يُفعّل.",
+    postRouterFreedom: "✅ صُنع بعد سريان قانون حرية الراوتر (01.08.2016). مؤهل للتفعيل الحر إذا كان رقم القطعة تجارياً.",
+
+    // MAC analyzer
+    macHeading: "عنوان MAC وأصالة الشركة المصنعة",
+    macVerified: "✅ عتاد AVM أصلي (تم التحقق من OUI)",
+    macUnknown: "⚠️ بادئة OUI غير معروفة",
+    macVendor: "الشركة المصنعة",
+    macAssignment: "تعيين OUI",
+    macNoteCable: "مهم لراوترات الكيبل (CM-MAC): تطلب شركات الكيبل دائماً عنوان CM-MAC للتفعيل وليس LAN-MAC أو WAN-MAC!",
+
+    // Live Network Probe
+    liveHeading: "فحص الشبكة المباشر (LAN / Wi-Fi)",
+    liveSubheading: "هل أنت متصل الآن بشبكة Wi-Fi أو LAN الخاصة بجهاز FRITZ!Box؟ افحص معرّف OEM الداخلي وإصدار النظام مباشرة.",
+    liveBtn: "افحص FRITZ!Box الآن",
+    liveChecking: "جاري فحص FRITZ!Box على",
+    liveUnbranded: "✅ حر 100% بدون براندينغ (avm)",
+    liveBranded: "⚠️ مقيد بشركة (OEM:",
+    liveOemLabel: "معرّف OEM",
+    liveFritzOs: "إصدار FRITZ!OS",
+    liveHwRev: "إصدار العتاد",
+    liveSerial: "الرقم التسلسلي",
+    liveFail: "تعذر الوصول إلى FRITZ!Box على",
+    liveFailTip: "نصيحة: إذا لم تكن متصلاً بالراوتر أو لم تشتره بعد، استخدم فاحص رقم القطعة أعلاه باستخدام صورة الملصق من البائع.",
+    evaTitle: "طريقة الخبراء: فحص EVA Bootloader / ADAM2 FTP",
+    evaSubtitle: "الفحص الجذري من البوتلودر على المنفذ 21",
+    evaDesc: "خلال أول 5 إلى 10 ثوانٍ من توصيل الكهرباء، يستجيب FRITZ!Box على المنفذ 21 (FTP) حيث يُحفظ المتغير firmware_version:",
+
+    // Database tab
+    dbHeading: "دليل الموديلات وأرقام القطع",
+    dbSubheading: "دليل شامل لجميع الإصدارات الحرة وإصدارات شركات الاتصالات",
+    dbSearchPlaceholder: "ابحث بالموديل أو رقم القطعة...",
+    dbFilterAll: "جميع الفئات",
+    dbFilterCable: "كيبل (Cable DOCSIS)",
+    dbFilterDsl: "خطوط DSL / VDSL",
+    dbFilterFiber: "ألياف ضوئية (Fiber)",
+    dbFilterWan: "راوتر WAN / Mesh (بدون مودم)",
+    dbFilterRepeater: "مقويات FRITZ!Repeater",
+    dbFilterMobile: "شبكات الجوال (LTE / 5G)",
+    dbColModel: "الموديل والفئة",
+    dbColArtNo: "رقم القطعة",
+    dbColStatus: "الحالة",
+    dbColDetails: "المزود / الوصف",
+    dbNoMatches: "لم يتم العثور على موديلات أو أرقام مطابقة.",
+    dbClickHint: "اضغط على أي صف لإجراء فحص كامل",
+
+    // Buyer guide tab
+    guideHeading: "قائمة فحص المشتري للأجهزة المستعملة",
+    guideSubheading: "اسأل البائع هذه الأسئلة الأربعة قبل الدفع على eBay أو Kleinanzeigen:",
+    guideQ1Title: "1. اطلب صورة واضحة للملصق",
+    guideQ1Text: "اطلب من البائع صورة واضحة للملصق الأبيض أسفل الجهاز وافحص رقم القطعة (Art.-Nr.) هنا. إذا رفض البائع إظهاره فلا تشترِ!",
+    guideQ2Title: "2. أجهزة الكيبل: اطلب إثبات إلغاء تسجيل CM-MAC",
+    guideQ2Text: "لأجهزة الكيبل (6690، 6670، 6660، 6591، 6490): حتى لو كان الرقم تجارياً حراً، يجب أن يكون CM-MAC قد أُزيل من عقد المالك السابق.",
+    guideQ3Title: "3. تأكد من وجود محول الكهرباء الأصلي",
+    guideQ3Text: "الأجهزة القوية مثل 7590 و6660 و6690 تحتاج محول 12 فولت بقدرة 2.5 إلى 3.5 أمبير. المحولات الرخيصة تسبب انقطاعاً وإعادة تشغيل.",
+    guideQ4Title: "4. افحص العمر وضمان 5 سنوات",
+    guideQ4Text: "أدخل الرقم التسلسلي أعلاه؛ إذا كان عمر الجهاز أقل من 5 سنوات وتتوفر الفاتورة، يشمله ضمان AVM.",
+    guideLawTitle: "⚖️ خلفية قانونية: قانون حرية الراوتر في ألمانيا (§ 73 TKG)",
+    guideLawText: "منذ 1 أغسطس 2016 يحق للمستخدمين في ألمانيا اختيار الراوتر الخاص بهم، ولكن هذا ينطبق فقط على الأجهزة التجارية الحرة وليس أجهزة الإيجار المملوكة لشركات الاتصالات.",
+
+    // General & Smart Enhancements
+    noInputTitle: "لم يتم إدخال بيانات",
+    noInputDesc: "يرجى إدخال رقم القطعة (مثل 2000 2910 أو 2000 2913) أو الرقم التسلسلي أو اسم الموديل.",
+    notFoundTitle: "لا يوجد تطابق مباشر في قاعدة البيانات",
+    notFoundDesc: "تعذر مطابقة الإدخال مباشرة.",
+    fallbackArtDetected: "تم اكتشاف رقم قطعة AVM صالح (سلسلة 2000)",
+    shareLinkBtn: "نسخ رابط الفحص",
+    copiedFeedback: "تم النسخ!",
+    guidedToggle: "أو أدخل حقول الملصق بشكل منفصل",
+    guidedCheckBtn: "تحليل حقول الملصق",
+    compatTitle: "أين سيعمل هذا الجهاز؟",
+    compatCable: "تفعيل خطوط الكيبل (Vodafone / PŸUR / O2)",
+    compatDsl: "خطوط DSL (Telekom / 1&1 / Vodafone / O2)",
+    compatMesh: "كمقوي Mesh Repeater / IP-Client (خلف راوتر آخر)",
+    compatUpdates: "تحديثات أمان FRITZ!OS مباشرة من AVM",
+    sellerMsgTitle: "رسالة جاهزة لإرسالها للبائع قبل الشراء",
+    sellerMsgCopy: "نسخ الرسالة",
+    httpsNoticeTitle: "تنبيه أمان المتصفح (HTTPS → HTTP محلي)",
+    httpsNoticeDesc: "أنت تتصفح عبر HTTPS (GitHub Pages)، والمتصفحات تمنع الاتصال التلقائي بعناوين http://192.168.178.1 المحلية. استخدم إحدى هاتين الطريقتين:",
+    openDirectXml: "فتح http://fritz.box/jason_boxinfo.xml مباشرة",
+    copyPsCmd: "نسخ أمر PowerShell",
+    mobTabCheck: "فحص",
+    mobTabLive: "مباشر",
+    mobTabDb: "الدليل",
+    mobTabGuide: "نصائح",
+    pasteBtn: "لصق",
+    safetyScoreLabel: "مؤشر أمان الشراء",
+    eolWarningTitle: "انتهى الدعم (End-of-Life): لا توجد تحديثات أمان جديدة",
+    eolWarningDesc: "هذا الموديل القديم لم يعد يتلقى تحديثات FRITZ!OS الأمنية من AVM. يُنصح بموديل أحدث للاتصال الرئيسي."
   }
 };
 
@@ -341,15 +500,18 @@ function t(key) {
   return I18N[lang][key] || I18N['en'][key] || key;
 }
 
-// Set active language
+// Set active language & RTL/LTR direction
 function setLanguage(lang) {
-  if (lang !== 'en' && lang !== 'de') lang = 'en';
+  if (lang !== 'en' && lang !== 'de' && lang !== 'ar') lang = 'en';
   currentLang = lang;
   if (typeof localStorage !== 'undefined') {
     localStorage.setItem('fb_checker_lang', lang);
   }
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
   updateStaticTranslations();
-  // Rerun check if there is an active input
   const input = document.getElementById("universalInput");
   if (input && input.value.trim()) {
     performCheck(input.value.trim());
@@ -373,20 +535,33 @@ function updateStaticTranslations() {
     }
   });
 
-  // Update language toggle button text
-  const langBtn = document.getElementById("langToggle");
-  if (langBtn) {
-    langBtn.innerHTML = currentLang === 'en' ? '🇬🇧 EN' : '🇩🇪 DE';
-    langBtn.title = currentLang === 'en' ? 'Switch to German (DE)' : 'Auf Englisch umschalten (EN)';
+  // Sync language selector (dropdown or buttons)
+  const langSelect = document.getElementById("langSelect");
+  if (langSelect) {
+    langSelect.value = currentLang;
   }
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    const isCurrent = btn.getAttribute("data-lang-btn") === currentLang;
+    if (isCurrent) {
+      btn.classList.add("bg-indigo-600", "text-white");
+      btn.classList.remove("text-slate-600", "dark:text-slate-300");
+    } else {
+      btn.classList.remove("bg-indigo-600", "text-white");
+      btn.classList.add("text-slate-600", "dark:text-slate-300");
+    }
+  });
 }
 
 // ==================== CORE CHECKER & LOGIC ====================
 
-// Helper to sanitize and normalize article number
+// Helper to sanitize and normalize article number (supports AVM EAN-13 40231250xxxxC!)
 function normalizeArticleNumber(input) {
   if (!input) return "";
   const cleaned = input.replace(/[^0-9]/g, "");
+  // AVM EAN-13 barcode format: 40231250 + 4-digit Art.-Nr. suffix + check digit
+  if (cleaned.length === 13 && cleaned.startsWith("40231250")) {
+    return "2000 " + cleaned.slice(8, 12);
+  }
   if (cleaned.length === 8 && cleaned.startsWith("2000")) {
     return cleaned.slice(0, 4) + " " + cleaned.slice(4);
   }
@@ -396,7 +571,7 @@ function normalizeArticleNumber(input) {
 // Find model and article details from database (with heuristic fallback!)
 function lookupArticleNumber(rawInput) {
   const normalized = normalizeArticleNumber(rawInput);
-  const compact = rawInput.replace(/[^0-9]/g, "");
+  const compact = normalized.replace(/[^0-9]/g, "");
 
   // 1. Exact or compact match
   for (const item of FRITZBOX_DATABASE) {
@@ -407,6 +582,7 @@ function lookupArticleNumber(rawInput) {
           found: true,
           model: item.model,
           category: item.category,
+          eol: !!item.eol,
           modelDescription: item.description,
           tips: currentLang === 'de' ? (item.tips_de || item.tips || "") : (item.tips || ""),
           article: art
@@ -481,18 +657,22 @@ function decodeSerialNumber(rawSerial) {
   const year = PRODUCTION_YEAR_MAP[yearChar] || null;
   const dayNameEn = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][dayDigit] || `Day ${dayDigit}`;
   const dayNameDe = DAY_NAMES[dayDigit] || `Tag ${dayDigit}`;
-  const dayName = currentLang === 'de' ? dayNameDe : dayNameEn;
+  const dayNameAr = ["", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"][dayDigit] || `اليوم ${dayDigit}`;
+  const dayName = currentLang === 'de' ? dayNameDe : (currentLang === 'ar' ? dayNameAr : dayNameEn);
 
   if (!year || calWeek < 1 || calWeek > 53 || dayDigit < 1 || dayDigit > 7) {
     return {
       valid: false,
       raw: rawSerial,
-      error: currentLang === 'de' ? "Ungültiger Produktionscode im ersten Block." : "Invalid production code in first block."
+      error: currentLang === 'de'
+        ? "Ungültiger Produktionscode im ersten Block."
+        : (currentLang === 'ar' ? "رمز تصنيع غير صالح في البداية." : "Invalid production code in first block.")
     };
   }
 
+  const locale = currentLang === 'de' ? "de-DE" : (currentLang === 'ar' ? "ar-EG" : "en-US");
   const simpleDate = new Date(year, 0, 1 + (calWeek - 1) * 7 + (dayDigit - 1));
-  const dateFormatted = simpleDate.toLocaleDateString(currentLang === 'de' ? "de-DE" : "en-US", {
+  const dateFormatted = simpleDate.toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric"
@@ -513,7 +693,7 @@ function decodeSerialNumber(rawSerial) {
     dayName: dayName,
     estimatedDate: dateFormatted,
     warrantyValid: hasWarranty,
-    warrantyExpiryDate: warrantyExpires.toLocaleDateString(currentLang === 'de' ? "de-DE" : "en-US"),
+    warrantyExpiryDate: warrantyExpires.toLocaleDateString(locale),
     isPreRouterFreiheit: isPreRouterFreiheit
   };
 }
@@ -561,7 +741,7 @@ function parseRawInput(text) {
     modelQuery: null
   };
 
-  const artMatch = text.match(/2000[\s.-]?[0-9]{4}/);
+  const artMatch = text.match(/2000[\s.-]?[0-9]{4}/) || text.match(/\b40231250[0-9]{5}\b/);
   if (artMatch) {
     result.articleNumber = normalizeArticleNumber(artMatch[0]);
   }
@@ -578,7 +758,7 @@ function parseRawInput(text) {
     result.macAddress = macMatch[0];
   }
 
-  const modelMatch = text.match(/\b(6690|6670|6660|6591|6590|6490|6430|7690|7590|7580|7560|7530|7520|7510|7490|7430|7412|7390|7362|5690|5590|5530|5491|5490|4060|4040|6850|6890|6820|6000|3000|2400|1200)\b/i);
+  const modelMatch = text.match(/\b(6690|6670|6660|6591|6590|6490|6430|6360|6340|6320|7690|7590|7580|7560|7530|7520|7510|7490|7430|7412|7390|7362|7360|7330|5690|5590|5530|5491|5490|4690|4060|4050|4040|3490|6890|6860|6850|6820|6000|3000|2400|1750E|1750|1200|600)\b/i);
   if (modelMatch) {
     result.modelQuery = modelMatch[0];
   }
@@ -651,14 +831,24 @@ function initUI() {
   const tabContents = document.querySelectorAll(".tab-content");
   const langToggleBtn = document.getElementById("langToggle");
 
-  // Language switcher event
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener("click", () => {
-      setLanguage(currentLang === 'en' ? 'de' : 'en');
+  // Language switcher (3-way buttons + optional select)
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setLanguage(btn.getAttribute("data-lang-btn"));
+    });
+  });
+  const langSelect = document.getElementById("langSelect");
+  if (langSelect) {
+    langSelect.addEventListener("change", () => {
+      setLanguage(langSelect.value);
     });
   }
 
-  // Initialize static translations
+  // Apply saved direction & language immediately
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  }
   updateStaticTranslations();
 
   // Tab switching (Desktop + Mobile bottom nav)
@@ -969,15 +1159,32 @@ function renderResults(res, container) {
       badgeText = t("badgeInternational");
     }
 
-    const compatHtml = buildCompatibilityMatrix(category, art);
+    const compatHtml = buildCompatibilityMatrix(category, art, res.articleResult.eol);
     const sellerMsg = buildSellerMessage(model, category, art);
+    const score = computeSafetyScore(res.articleResult, res.serialResult);
+    const scoreBadgeClass = score >= 80
+      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+      : (score >= 45
+        ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30"
+        : "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30");
+    const eolBox = res.articleResult.eol ? `
+      <div class="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-800 dark:text-amber-200 text-xs">
+        <p class="font-bold">⏳ ${escapeHtml(t("eolWarningTitle"))}</p>
+        <p class="mt-0.5">${escapeHtml(t("eolWarningDesc"))}</p>
+      </div>
+    ` : "";
 
     html += `
       <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden mb-6">
         <div class="p-6 border-b border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badgeClass} mb-2">
-              ${badgeText}
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                ${badgeText}
+              </div>
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${scoreBadgeClass}">
+                ${escapeHtml(t("safetyScoreLabel"))}: ${score}/100
+              </div>
             </div>
             <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
               ${escapeHtml(model)}
@@ -999,6 +1206,7 @@ function renderResults(res, container) {
 
         <div class="p-6 space-y-4">
           ${alertBox}
+          ${eolBox}
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-800">
@@ -1191,8 +1399,37 @@ function renderResults(res, container) {
   container.innerHTML = html;
 }
 
+// Compute Smart Buy Safety Score (0 - 100)
+function computeSafetyScore(articleResult, serialResult) {
+  let score = 95;
+  if (!articleResult || !articleResult.article) return 50;
+  const art = articleResult.article;
+  const isCable = (articleResult.category || "").toLowerCase().includes("cable");
+
+  if (art.risk === "danger") {
+    score = isCable ? 10 : 40;
+  } else if (art.risk === "warning") {
+    score = isCable ? 50 : 80;
+  } else if (art.status === "retail") {
+    score = 98;
+  }
+
+  if (articleResult.eol) {
+    score = Math.max(10, score - 20);
+  }
+  if (serialResult) {
+    if (serialResult.isPreRouterFreiheit && isCable) {
+      score = Math.min(score, 15);
+    }
+    if (serialResult.warrantyValid && score >= 80) {
+      score = Math.min(100, score + 2);
+    }
+  }
+  return score;
+}
+
 // Build Compatibility Matrix for 100% Buyer Clarity
-function buildCompatibilityMatrix(category, art) {
+function buildCompatibilityMatrix(category, art, isEol) {
   const catLower = (category || "").toLowerCase();
   const isCable = catLower.includes("cable");
   const isDsl = catLower.includes("dsl");
@@ -1218,7 +1455,7 @@ function buildCompatibilityMatrix(category, art) {
   }
 
   let meshCell = yes(t("compatMesh"));
-  let updatesCell = isDanger ? warn(t("compatUpdates")) : yes(t("compatUpdates"));
+  let updatesCell = (isDanger || isEol) ? warn(t("compatUpdates")) : yes(t("compatUpdates"));
 
   return `
     <div class="space-y-2">
@@ -1233,28 +1470,33 @@ function buildCompatibilityMatrix(category, art) {
   `;
 }
 
-// Build Copyable Seller Message (EN & DE)
+// Build Copyable Seller Message (EN, DE, AR)
 function buildSellerMessage(model, category, art) {
   const catLower = (category || "").toLowerCase();
   const isCable = catLower.includes("cable");
   const isFiber = catLower.includes("fiber");
   const isDe = currentLang === 'de';
+  const isAr = currentLang === 'ar';
 
   if (isCable && art.risk === "danger") {
+    if (isAr) return `مرحباً، حسب رقم القطعة (${art.artNo}) فإن جهاز ${model} هو نسخة إيجار تابعة لـ (${art.provider}). هل تم شراؤه وفك ارتباطه رسمياً من العقد، أم يُباع فقط كمقوي شبكة Mesh؟`;
     return isDe
       ? `Hallo, laut Artikelnummer (${art.artNo}) handelt es sich bei dieser ${model} um ein Provider-Leihgerät (${art.provider}). Wurde das Gerät offiziell abgekauft/freigegeben, oder wird es nur als Mesh-Repeater verkauft?`
       : `Hi, according to the article number (${art.artNo}), this ${model} is an ISP rental edition (${art.provider}). Was it officially bought out and released from your cable contract, or is it only usable as a Mesh repeater?`;
   }
   if (isCable) {
+    if (isAr) return `مرحباً، أنا مهتم بجهاز ${model} (رقم القطعة ${art.artNo}). هل يمكنك التأكيد بأن عنوان CM-MAC قد تم حذفه بالكامل من عقد الكيبل السابق لديكم (Vodafone/PŸUR) وأن محول الكهرباء الأصلي مرفق؟`;
     return isDe
       ? `Hallo, ich habe Interesse an der ${model} (Art.-Nr. ${art.artNo}). Könnten Sie mir bitte kurz bestätigen, dass die CM-MAC-Adresse bereits vollständig aus Ihrem Kabelvertrag (Vodafone/PŸUR) ausgetragen wurde und das Original-Netzteil dabei ist?`
       : `Hi, I am interested in your ${model} (Art.-Nr. ${art.artNo}). Could you please confirm that the CM-MAC has already been deregistered from your previous cable ISP contract, and that the original power supply is included?`;
   }
   if (isFiber) {
+    if (isAr) return `مرحباً، أنا مهتم بجهاز ${model} (رقم القطعة ${art.artNo}). هل وحدات الألياف الضوئية FRITZ!SFP الأصلية (AON/GPON) ومحول الكهرباء مرفقة وهل معرّف Modem-ID على الملصق مقروء بوضوح؟`;
     return isDe
       ? `Hallo, ich interessiere mich für die ${model} (Art.-Nr. ${art.artNo}). Sind die originalen FRITZ!SFP-Module (AON/GPON) sowie das Netzteil dabei und ist das Typenschild (inkl. Modem-ID) vollständig lesbar?`
       : `Hi, I am interested in the ${model} (Art.-Nr. ${art.artNo}). Are the original FRITZ!SFP fiber modules (AON/GPON) and power supply included, and is the Modem-ID on the bottom sticker clearly readable?`;
   }
+  if (isAr) return `مرحباً، أنا مهتم بجهاز ${model} (رقم القطعة ${art.artNo}). هل محول الكهرباء الأصلي 12V مرفق وهل جميع منافذ الشبكة والواي فاي تعمل بشكل سليم؟`;
   return isDe
     ? `Hallo, ich habe Interesse an dem Gerät (${model}, Art.-Nr. ${art.artNo}). Ist das originale 12V-Netzteil dabei und funktioniert das Gerät technisch einwandfrei (inkl. WLAN & LAN-Ports)?`
     : `Hi, I am interested in this ${model} (Art.-Nr. ${art.artNo}). Is the original 12V AVM power supply included, and do all LAN ports and Wi-Fi bands work without issues?`;
